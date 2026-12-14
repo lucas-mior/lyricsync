@@ -3247,8 +3247,7 @@ pipeline_test_audio_silence_detector_scaled(void) {
         silence_start = -1.0f;
         found = lrc_pipeline_audio_find_silence_start(samples, LENGTH(samples),
                                                       1000,
-                                                      0.0f,
-                                                      2.0f,
+                                                      0.0f, 2.0f,
                                                       LRC_SILENCE_MARGIN_DB,
                                                       LRC_SILENCE_RUN_SECONDS,
                                                       &silence_start);
