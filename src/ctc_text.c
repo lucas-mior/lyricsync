@@ -293,8 +293,7 @@ lrc_lyrics_normalized_append_space(LrcLyricsNormalized *normalized,
     ctc_text_normalized_writer(&writer, normalized);
     return ctc_text_mapped_writer_append_space(&writer,
                                                line_index,
-                                               source_start,
-                                               source_end);
+                                               source_start, source_end);
 }
 
 static bool
