@@ -2434,10 +2434,8 @@ ctc_inference_test_logits_to_log_probabilities(void) {
     row2_norm = log(1.0 + exp(-1.0));
 
     if (!lrc_ctc_emissions_copy_shape(&emissions,
-                                      values,
-                                      LENGTH(values),
-                                      shape,
-                                      2,
+                                      values, LENGTH(values),
+                                      shape, 2,
                                       &result)) {
         fatal(ctc_inference_test_fail("copy logits emissions"));
     }
