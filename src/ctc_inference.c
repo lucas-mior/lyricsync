@@ -538,8 +538,7 @@ lrc_ctc_emissions_copy_model_output(LrcCtcEmissions *emissions,
     if (shape_len == 3) {
         return lrc_ctc_emissions_copy_rank3_trimmed(emissions,
                                                     input,
-                                                    values,
-                                                    value_count,
+                                                    values, value_count,
                                                     shape,
                                                     print_progress,
                                                     result);
