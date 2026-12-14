@@ -3143,8 +3143,7 @@ pipeline_test_audio_silence_detector(void) {
     silence_start = -1.0f;
     found = lrc_pipeline_audio_find_silence_start(samples, LENGTH(samples),
                                                   1000,
-                                                  0.0f,
-                                                  2.0f,
+                                                  0.0f, 2.0f,
                                                   LRC_SILENCE_MARGIN_DB,
                                                   LRC_SILENCE_RUN_SECONDS,
                                                   &silence_start);
@@ -3156,8 +3155,7 @@ pipeline_test_audio_silence_detector(void) {
     silence_start = -1.0f;
     found = lrc_pipeline_audio_find_silence_start(samples, LENGTH(samples),
                                                   1000,
-                                                  0.25f,
-                                                  1.50f,
+                                                  0.25f, 1.50f,
                                                   LRC_SILENCE_MARGIN_DB,
                                                   LRC_SILENCE_RUN_SECONDS,
                                                   &silence_start);
@@ -3169,8 +3167,7 @@ pipeline_test_audio_silence_detector(void) {
     silence_start = -1.0f;
     found = lrc_pipeline_audio_find_silence_start(samples, LENGTH(samples),
                                                   1000,
-                                                  0.0f,
-                                                  2.0f,
+                                                  0.0f, 2.0f,
                                                   LRC_SILENCE_MARGIN_DB,
                                                   LRC_SILENCE_RUN_SECONDS,
                                                   &silence_start);
@@ -3183,8 +3180,7 @@ pipeline_test_audio_silence_detector(void) {
     silence_start = -1.0f;
     found = lrc_pipeline_audio_find_silence_start(samples, LENGTH(samples),
                                                   1000,
-                                                  0.0f,
-                                                  2.0f,
+                                                  0.0f, 2.0f,
                                                   LRC_SILENCE_MARGIN_DB,
                                                   LRC_SILENCE_RUN_SECONDS,
                                                   &silence_start);
@@ -3197,8 +3193,7 @@ pipeline_test_audio_silence_detector(void) {
     silence_start = -1.0f;
     found = lrc_pipeline_audio_find_silence_start(samples, LENGTH(samples),
                                                   1000,
-                                                  -1.0f,
-                                                  3.0f,
+                                                  -1.0f, 3.0f,
                                                   LRC_SILENCE_MARGIN_DB,
                                                   LRC_SILENCE_RUN_SECONDS,
                                                   &silence_start);
@@ -3209,8 +3204,7 @@ pipeline_test_audio_silence_detector(void) {
     silence_start = -1.0f;
     found = lrc_pipeline_audio_find_silence_start(samples, LENGTH(samples),
                                                   1000,
-                                                  2.50f,
-                                                  3.0f,
+                                                  2.50f, 3.0f,
                                                   LRC_SILENCE_MARGIN_DB,
                                                   LRC_SILENCE_RUN_SECONDS,
                                                   &silence_start);
@@ -3224,8 +3218,7 @@ pipeline_test_audio_silence_detector(void) {
     silence_start = -1.0f;
     found = lrc_pipeline_audio_find_silence_start(samples, LENGTH(samples),
                                                   1000,
-                                                  0.0f,
-                                                  2.0f,
+                                                  0.0f, 2.0f,
                                                   LRC_SILENCE_MARGIN_DB,
                                                   LRC_SILENCE_RUN_SECONDS,
                                                   &silence_start);
