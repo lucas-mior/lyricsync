@@ -318,8 +318,7 @@ lrc_lyrics_normalized_append_target_bytes(LrcLyricsNormalized *normalized,
 
     ctc_text_target_writer(&writer, normalized);
     return ctc_text_mapped_writer_append_bytes(&writer,
-                                               bytes,
-                                               bytes_len,
+                                               bytes, bytes_len,
                                                line_index,
                                                normalized_start,
                                                normalized_end);
