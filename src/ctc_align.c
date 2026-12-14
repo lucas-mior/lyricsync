@@ -7529,8 +7529,7 @@ ctc_align_test_line_timestamps_reject_bad_inputs(void) {
     }
     ASSERT(result.header.result_error == LS_ERROR_CTC_ALIGN_INVALID_ARGUMENT);
 
-    if (!ctc_align_load_tokenized_lyrics(text,
-                                         strlen32(text),
+    if (!ctc_align_load_tokenized_lyrics(text, strlen32(text),
                                          &lyrics,
                                          &normalized,
                                          &tokenizer,
@@ -8280,10 +8279,8 @@ ctc_align_test_maxwell_fixture_lrc_pipeline(void) {
                    temp_dir,
                    "generated.lrc");
 
-    if (!ctc_align_parse_lrc_file(&expected_lrc,
-                                  expected_lrc_path,
-                                  &expected_lrc_text,
-                                  &expected_lrc_text_len)) {
+    if (!ctc_align_parse_lrc_file(&expected_lrc, expected_lrc_path,
+                                  &expected_lrc_text, &expected_lrc_text_len)) {
         ok = false;
     }
 
