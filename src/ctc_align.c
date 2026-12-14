@@ -5217,8 +5217,7 @@ ctc_align_test_forward_rejects_bad_targets(void) {
     if (lrc_ctc_trellis_score_forward(&trellis,
                                       &emissions,
                                       NULL,
-                                      1,
-                                      0,
+                                      1, 0,
                                       &result)) {
         fatal(ctc_align_test_fail("missing target ids accepted"));
     }
