@@ -2547,10 +2547,8 @@ ctc_inference_test_rejects_invalid_probability_conversion(void) {
 
     values[1] = 1.0f;
     if (!lrc_ctc_emissions_copy_shape(&emissions,
-                                      values,
-                                      LENGTH(values),
-                                      shape,
-                                      2,
+                                      values, LENGTH(values),
+                                      shape, 2,
                                       &result)) {
         fatal(ctc_inference_test_fail("copy valid probabilities"));
     }
