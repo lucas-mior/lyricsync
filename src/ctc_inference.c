@@ -162,8 +162,7 @@ lrc_ctc_emissions_copy_shape(LrcCtcEmissions *emissions, float *values,
     }
 
     lrc_ctc_emissions_destroy(emissions);
-    if (!lrc_ctc_emissions_shape_valid(shape,
-                                       shape_len,
+    if (!lrc_ctc_emissions_shape_valid(shape, shape_len,
                                        &row_count,
                                        &row_emission_count,
                                        &total_emission_count,
@@ -532,10 +531,8 @@ lrc_ctc_emissions_copy_model_output(LrcCtcEmissions *emissions,
     lrc_ctc_emissions_destroy(emissions);
     if (shape_len == 2) {
         return lrc_ctc_emissions_copy_shape(emissions,
-                                            values,
-                                            value_count,
-                                            shape,
-                                            shape_len,
+                                            values, value_count,
+                                            shape, shape_len,
                                             result);
     }
     if (shape_len == 3) {
