@@ -4309,8 +4309,7 @@ ctc_align_assert_word_text(LrcLyricsNormalized *normalized,
     ASSERT_LE_VAR(word->normalized_end, normalized->text_len);
     ASSERT_EQ(normalized->text + word->normalized_start,
               word->normalized_end - word->normalized_start,
-              text,
-              text_len);
+              text, text_len);
 
     return;
 }
@@ -6565,8 +6564,7 @@ ctc_align_test_synthetic_lrc_uses_active_boundaries(void) {
         ok = false;
     }
     if (ok && !lrc_write_output_file(lrc_path,
-                                     output_lines,
-                                     LENGTH(output_lines),
+                                     output_lines, LENGTH(output_lines),
                                      &write_result)) {
         ok = false;
     }
