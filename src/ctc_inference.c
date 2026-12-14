@@ -797,8 +797,7 @@ lrc_ctc_fake_inference_set_shape(LrcCtcFakeInference *fake,
     if (fake == NULL) {
         return false;
     }
-    if (!lrc_ctc_emissions_shape_valid(shape,
-                                       shape_len,
+    if (!lrc_ctc_emissions_shape_valid(shape, shape_len,
                                        &row_count,
                                        &row_emission_count,
                                        &total_emission_count,
