@@ -2050,8 +2050,7 @@ ctc_inference_test_rank3_python_slicing_vectors(void) {
                                                1,
                                                LENGTH(expected));
     if (!lrc_ctc_fake_inference_set_shape(&fake,
-                                          values,
-                                          LENGTH(values),
+                                          values, LENGTH(values),
                                           shape,
                                           3)) {
         fatal(ctc_inference_test_fail("set Python slicing vector"));
