@@ -874,8 +874,7 @@ lrc_format_timestamp_seconds(float seconds, char *buffer, int32 buffer_len,
     }
 
     return lrc_format_timestamp_hundredths(timestamp_hundredths,
-                                           buffer,
-                                           buffer_len,
+                                           buffer, buffer_len,
                                            formatted_len,
                                            result);
 }
@@ -897,8 +896,7 @@ lrc_format_timestamped_line(String *builder, float seconds,
 
     return lrc_format_timestamped_line_hundredths(builder,
                                                   timestamp_hundredths,
-                                                  text,
-                                                  text_len,
+                                                  text, text_len,
                                                   result);
 }
 
@@ -1559,8 +1557,7 @@ lrc_test_optional_maxwell_write_structure(void) {
         fatal(lrc_test_fail("read maxwell lrc before write"));
     }
     if (!lrc_parse_text(&parsed,
-                        fixture_text,
-                        fixture_text_len,
+                        fixture_text, fixture_text_len,
                         &parse_result)) {
         free2(fixture_text,
               ((int64)fixture_text_len + 1)*SIZEOF(*fixture_text));
@@ -1594,8 +1591,7 @@ lrc_test_optional_maxwell_write_structure(void) {
         fatal(lrc_test_fail("read written maxwell lrc"));
     }
     if (!lrc_parse_text(&reparsed,
-                        written_text,
-                        written_text_len,
+                        written_text, written_text_len,
                         &parse_result)) {
         free2(lines, line_count*SIZEOF(*lines));
         lrc_parsed_file_destroy(&parsed);

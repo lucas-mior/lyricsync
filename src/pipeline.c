@@ -1000,12 +1000,10 @@ lrc_ctc_debug_dump_write_text_and_tokens(LrcCtcDebugDumpWriter *writer,
                                           normalized->text,
                                           normalized->text_len);
     lrc_pipeline_debug_dump_target_text(normalized,
-                                        &target_text,
-                                        &target_text_len);
+                                        &target_text, &target_text_len);
     lrc_ctc_debug_dump_write_text_section(writer,
                                           "target_text",
-                                          target_text,
-                                          target_text_len);
+                                          target_text, target_text_len);
     lrc_ctc_debug_dump_write_target_tokens(writer, tokenizer, tokens);
 
     return;
@@ -3143,42 +3141,39 @@ pipeline_test_audio_silence_detector(void) {
     pipeline_test_audio_fill(samples, LENGTH(samples), 0.50f);
     pipeline_test_audio_fill(samples + 1000, 1000, 0.0f);
     silence_start = -1.0f;
-    found =
-        lrc_pipeline_audio_find_silence_start(samples, LENGTH(samples),
-                                              1000,
-                                              0.0f,
-                                              2.0f,
-                                              LRC_SILENCE_MARGIN_DB,
-                                              LRC_SILENCE_RUN_SECONDS,
-                                              &silence_start);
+    found = lrc_pipeline_audio_find_silence_start(samples, LENGTH(samples),
+                                                  1000,
+                                                  0.0f,
+                                                  2.0f,
+                                                  LRC_SILENCE_MARGIN_DB,
+                                                  LRC_SILENCE_RUN_SECONDS,
+                                                  &silence_start);
     if (!found || !pipeline_test_float_near(silence_start, 1.0f, 0.011f)) {
         fatal(pipeline_test_fail("silence detector tone then silence"));
     }
 
     pipeline_test_audio_fill(samples, LENGTH(samples), 0.0f);
     silence_start = -1.0f;
-    found =
-        lrc_pipeline_audio_find_silence_start(samples, LENGTH(samples),
-                                              1000,
-                                              0.25f,
-                                              1.50f,
-                                              LRC_SILENCE_MARGIN_DB,
-                                              LRC_SILENCE_RUN_SECONDS,
-                                              &silence_start);
+    found = lrc_pipeline_audio_find_silence_start(samples, LENGTH(samples),
+                                                  1000,
+                                                  0.25f,
+                                                  1.50f,
+                                                  LRC_SILENCE_MARGIN_DB,
+                                                  LRC_SILENCE_RUN_SECONDS,
+                                                  &silence_start);
     if (!found || !pipeline_test_float_near(silence_start, 0.25f, 0.011f)) {
         fatal(pipeline_test_fail("silence detector already silent"));
     }
 
     pipeline_test_audio_fill(samples, LENGTH(samples), 0.50f);
     silence_start = -1.0f;
-    found =
-        lrc_pipeline_audio_find_silence_start(samples, LENGTH(samples),
-                                              1000,
-                                              0.0f,
-                                              2.0f,
-                                              LRC_SILENCE_MARGIN_DB,
-                                              LRC_SILENCE_RUN_SECONDS,
-                                              &silence_start);
+    found = lrc_pipeline_audio_find_silence_start(samples, LENGTH(samples),
+                                                  1000,
+                                                  0.0f,
+                                                  2.0f,
+                                                  LRC_SILENCE_MARGIN_DB,
+                                                  LRC_SILENCE_RUN_SECONDS,
+                                                  &silence_start);
     if (found) {
         fatal(pipeline_test_fail("silence detector no silence"));
     }
@@ -3186,14 +3181,13 @@ pipeline_test_audio_silence_detector(void) {
     pipeline_test_audio_fill(samples, LENGTH(samples), 0.50f);
     pipeline_test_audio_fill(samples + 1000, 100, 0.0f);
     silence_start = -1.0f;
-    found =
-        lrc_pipeline_audio_find_silence_start(samples, LENGTH(samples),
-                                              1000,
-                                              0.0f,
-                                              2.0f,
-                                              LRC_SILENCE_MARGIN_DB,
-                                              LRC_SILENCE_RUN_SECONDS,
-                                              &silence_start);
+    found = lrc_pipeline_audio_find_silence_start(samples, LENGTH(samples),
+                                                  1000,
+                                                  0.0f,
+                                                  2.0f,
+                                                  LRC_SILENCE_MARGIN_DB,
+                                                  LRC_SILENCE_RUN_SECONDS,
+                                                  &silence_start);
     if (found) {
         fatal(pipeline_test_fail("silence detector short silence"));
     }
@@ -3201,27 +3195,25 @@ pipeline_test_audio_silence_detector(void) {
     pipeline_test_audio_fill(samples, LENGTH(samples), 0.50f);
     pipeline_test_audio_fill(samples + 1000, 1000, 0.0f);
     silence_start = -1.0f;
-    found =
-        lrc_pipeline_audio_find_silence_start(samples, LENGTH(samples),
-                                              1000,
-                                              -1.0f,
-                                              3.0f,
-                                              LRC_SILENCE_MARGIN_DB,
-                                              LRC_SILENCE_RUN_SECONDS,
-                                              &silence_start);
+    found = lrc_pipeline_audio_find_silence_start(samples, LENGTH(samples),
+                                                  1000,
+                                                  -1.0f,
+                                                  3.0f,
+                                                  LRC_SILENCE_MARGIN_DB,
+                                                  LRC_SILENCE_RUN_SECONDS,
+                                                  &silence_start);
     if (!found || !pipeline_test_float_near(silence_start, 1.0f, 0.011f)) {
         fatal(pipeline_test_fail("silence detector out of bounds search"));
     }
 
     silence_start = -1.0f;
-    found =
-        lrc_pipeline_audio_find_silence_start(samples, LENGTH(samples),
-                                              1000,
-                                              2.50f,
-                                              3.0f,
-                                              LRC_SILENCE_MARGIN_DB,
-                                              LRC_SILENCE_RUN_SECONDS,
-                                              &silence_start);
+    found = lrc_pipeline_audio_find_silence_start(samples, LENGTH(samples),
+                                                  1000,
+                                                  2.50f,
+                                                  3.0f,
+                                                  LRC_SILENCE_MARGIN_DB,
+                                                  LRC_SILENCE_RUN_SECONDS,
+                                                  &silence_start);
     if (found) {
         fatal(pipeline_test_fail("silence detector empty clamped range"));
     }
@@ -3230,14 +3222,13 @@ pipeline_test_audio_silence_detector(void) {
     samples[100] = NAN;
     samples[200] = INFINITY;
     silence_start = -1.0f;
-    found =
-        lrc_pipeline_audio_find_silence_start(samples, LENGTH(samples),
-                                              1000,
-                                              0.0f,
-                                              2.0f,
-                                              LRC_SILENCE_MARGIN_DB,
-                                              LRC_SILENCE_RUN_SECONDS,
-                                              &silence_start);
+    found = lrc_pipeline_audio_find_silence_start(samples, LENGTH(samples),
+                                                  1000,
+                                                  0.0f,
+                                                  2.0f,
+                                                  LRC_SILENCE_MARGIN_DB,
+                                                  LRC_SILENCE_RUN_SECONDS,
+                                                  &silence_start);
     if (found) {
         fatal(pipeline_test_fail("silence detector non-finite samples"));
     }
@@ -3261,14 +3252,13 @@ pipeline_test_audio_silence_detector_scaled(void) {
         pipeline_test_audio_fill(samples, LENGTH(samples), amplitudes[i]);
         pipeline_test_audio_fill(samples + 1000, 1000, amplitudes[i]*0.001f);
         silence_start = -1.0f;
-        found =
-            lrc_pipeline_audio_find_silence_start(samples, LENGTH(samples),
-                                                  1000,
-                                                  0.0f,
-                                                  2.0f,
-                                                  LRC_SILENCE_MARGIN_DB,
-                                                  LRC_SILENCE_RUN_SECONDS,
-                                                  &silence_start);
+        found = lrc_pipeline_audio_find_silence_start(samples, LENGTH(samples),
+                                                      1000,
+                                                      0.0f,
+                                                      2.0f,
+                                                      LRC_SILENCE_MARGIN_DB,
+                                                      LRC_SILENCE_RUN_SECONDS,
+                                                      &silence_start);
         if (!found
             || !pipeline_test_float_near(silence_start, 1.0f, 0.011f)) {
             fatal(pipeline_test_fail("silence detector scaled amplitude"));

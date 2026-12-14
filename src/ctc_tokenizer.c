@@ -330,16 +330,14 @@ lrc_ctc_tokenizer_tokenize_normalized(LrcCtcTokenizer *tokenizer,
                                                    i,
                                                    use_target_text);
         if (use_target_text
-            && lrc_ctc_tokenizer_is_unmatched_separator(text,
-                                                        text_len,
+            && lrc_ctc_tokenizer_is_unmatched_separator(text, text_len,
                                                         i,
                                                         &token_len)) {
             i += token_len;
             continue;
         }
         if (lrc_ctc_tokenizer_best_match(tokenizer,
-                                         text,
-                                         text_len,
+                                         text, text_len,
                                          i,
                                          &token_id,
                                          &token_len)) {
@@ -382,8 +380,7 @@ lrc_ctc_tokenizer_tokenize_normalized(LrcCtcTokenizer *tokenizer,
             continue;
         }
 
-        if (lrc_ctc_tokenizer_is_unmatched_separator(text,
-                                                     text_len,
+        if (lrc_ctc_tokenizer_is_unmatched_separator(text, text_len,
                                                      i,
                                                      &token_len)) {
             i += token_len;
