@@ -196,8 +196,9 @@ ctc_text_mapped_writer_reserve(CtcTextMappedWriter *writer, int32 extra_bytes) {
 }
 
 static bool
-ctc_text_mapped_writer_append_bytes(CtcTextMappedWriter *writer, char *bytes,
-                                    int32 bytes_len, int32 line_index,
+ctc_text_mapped_writer_append_bytes(CtcTextMappedWriter *writer,
+                                    char *bytes, int32 bytes_len,
+                                    int32 line_index,
                                     int32 source_start, int32 source_end) {
     char *map_bytes;
 
@@ -269,8 +270,9 @@ ctc_text_mapped_writer_remove_trailing_space(CtcTextMappedWriter *writer) {
 }
 
 static bool
-lrc_lyrics_normalized_append_bytes(LrcLyricsNormalized *normalized, char *bytes,
-                                   int32 bytes_len, int32 line_index,
+lrc_lyrics_normalized_append_bytes(LrcLyricsNormalized *normalized,
+                                   char *bytes, int32 bytes_len,
+                                   int32 line_index,
                                    int32 source_start, int32 source_end) {
     CtcTextMappedWriter writer;
 
@@ -739,8 +741,8 @@ ctc_text_reference_output_reserve(CtcUnicodeNormResult *result,
 }
 
 static bool
-ctc_text_reference_output_append_bytes(CtcUnicodeNormResult *result, char *text,
-                                       int32 text_len) {
+ctc_text_reference_output_append_bytes(CtcUnicodeNormResult *result,
+                                       char *text, int32 text_len) {
     if (text_len < 0) {
         return false;
     }
@@ -2221,8 +2223,8 @@ ctc_text_reference_validate_current(CtcTextReferenceFixtureCurrent *current) {
 static void
 ctc_text_reference_parse_field(CtcTextReferenceFixtureTotals *totals,
                                CtcTextReferenceFixtureCurrent *current,
-                               char *field, int32 field_len, char *value,
-                               int32 value_len) {
+                               char *field, int32 field_len,
+                               char *value, int32 value_len) {
     if (ctc_text_reference_field_equal(field, field_len, "format")) {
         ASSERT(!current->in_fixture);
         ASSERT(ctc_text_reference_field_equal(value, value_len, "1"));
@@ -2776,8 +2778,8 @@ ctc_text_test_word_targets_match_reference_fixtures(void) {
 
 static void
 ctc_text_test_assert_target_item(LrcLyricsNormalized *normalized,
-                                 CtcTextSegment *segment, char *expected,
-                                 int32 expected_len) {
+                                 CtcTextSegment *segment,
+                                 char *expected, int32 expected_len) {
     int32 target_len = segment->target_end - segment->target_start;
 
     ASSERT_GE(target_len, 0);

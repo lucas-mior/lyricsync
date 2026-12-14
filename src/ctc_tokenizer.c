@@ -110,9 +110,10 @@ lrc_ctc_tokenizer_utf8_step(char *text, int32 text_len, int32 offset) {
 }
 
 static bool
-lrc_ctc_tokenizer_best_match(LrcCtcTokenizer *tokenizer, char *text,
-                             int32 text_len, int32 offset, int32 *token_id,
-                             int32 *token_len) {
+lrc_ctc_tokenizer_best_match(LrcCtcTokenizer *tokenizer,
+                             char *text, int32 text_len,
+                             int32 offset,
+                             int32 *token_id, int32 *token_len) {
     int32 best_id = -1;
     int32 best_len = -1;
 
@@ -590,8 +591,9 @@ lrc_ctc_tokenizer_decode_marker(char *line, int32 line_len, char **token_text,
 }
 
 static bool
-lrc_ctc_tokenizer_token_id(LrcCtcTokenizer *tokenizer, char *token,
-                           int32 token_len, int32 *id) {
+lrc_ctc_tokenizer_token_id(LrcCtcTokenizer *tokenizer,
+                           char *token, int32 token_len,
+                           int32 *id) {
     if ((tokenizer == NULL) || (token == NULL) || (id == NULL)) {
         return false;
     }

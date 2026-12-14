@@ -4337,8 +4337,8 @@ ctc_align_fill_predictable_values(float *values, int32 frame_count,
 }
 
 static bool
-ctc_align_parse_lrc_file(LrcParsedFile *parsed, char *path, char **file_text,
-                         int32 *file_text_len) {
+ctc_align_parse_lrc_file(LrcParsedFile *parsed, char *path,
+                         char **file_text, int32 *file_text_len) {
     LrcParseResult result;
 
     ASSERT(parsed);

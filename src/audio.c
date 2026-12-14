@@ -243,8 +243,8 @@ audio_buffer_valid(AudioBuffer *audio) {
 }
 
 static bool
-audio_interleaved_buffer_create(AudioBuffer *audio, char **out,
-                                int64 *out_len) {
+audio_interleaved_buffer_create(AudioBuffer *audio,
+                                char **out, int64 *out_len) {
     float *samples;
     int64 sample_count;
     int64 sample_size;

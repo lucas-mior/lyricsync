@@ -513,9 +513,10 @@ lrc_ctc_emissions_copy_rank3_trimmed(LrcCtcEmissions *emissions,
 
 static bool
 lrc_ctc_emissions_copy_model_output(LrcCtcEmissions *emissions,
-                                    LrcCtcModelInput *input, float *values,
-                                    int64 value_count, int64 *shape,
-                                    int32 shape_len, bool print_progress,
+                                    LrcCtcModelInput *input,
+                                    float *values, int64 value_count,
+                                    int64 *shape, int32 shape_len,
+                                    bool print_progress,
                                     LrcCtcInferenceResult *result) {
     if (result) {
         lrc_ctc_inference_result_init(result);
@@ -789,9 +790,9 @@ lrc_ctc_inference_run(LrcCtcInferenceBackend *backend, LrcCtcModelInput *input,
 
 #if TESTING
 static bool
-lrc_ctc_fake_inference_set_shape(LrcCtcFakeInference *fake, float *values,
-                                 int64 value_count, int64 *shape,
-                                 int32 shape_len) {
+lrc_ctc_fake_inference_set_shape(LrcCtcFakeInference *fake,
+                                 float *values, int64 value_count,
+                                 int64 *shape, int32 shape_len) {
     int64 row_count;
     int64 row_emission_count;
     int64 total_emission_count;
