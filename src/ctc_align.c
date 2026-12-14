@@ -6763,8 +6763,7 @@ ctc_align_test_word_spans_group_generated_words(void) {
     LrcCtcAlignResult result;
     char text[] = "Hi, Bob!\nNext line\n";
 
-    if (!ctc_align_load_tokenized_lyrics(text,
-                                         strlen32(text),
+    if (!ctc_align_load_tokenized_lyrics(text, strlen32(text),
                                          &lyrics,
                                          &normalized,
                                          &tokenizer,
