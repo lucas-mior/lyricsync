@@ -199,8 +199,7 @@ ctc_unicode_norm_utf8_from_utf16(UChar *utf16, int32 utf16_len,
     UErrorCode status;
     int32 utf8_len;
 
-    if (!ctc_unicode_norm_preflight_utf8_from_utf16(utf16,
-                                                    utf16_len,
+    if (!ctc_unicode_norm_preflight_utf8_from_utf16(utf16, utf16_len,
                                                     &utf8_len)) {
         return false;
     }
@@ -252,8 +251,7 @@ ctc_unicode_norm_nfkc_lower_icu(char *text, int32 text_len,
         return false;
     }
 
-    if (!ctc_unicode_norm_preflight_utf16_from_utf8(text,
-                                                    text_len,
+    if (!ctc_unicode_norm_preflight_utf16_from_utf8(text, text_len,
                                                     &utf16_len)) {
         return false;
     }
@@ -266,15 +264,13 @@ ctc_unicode_norm_nfkc_lower_icu(char *text, int32 text_len,
     lower = NULL;
     ok = false;
 
-    if (!ctc_unicode_norm_utf16_from_utf8(text,
-                                          text_len,
+    if (!ctc_unicode_norm_utf16_from_utf8(text, text_len,
                                           utf16,
                                           utf16_cap,
                                           &utf16_len)) {
         goto done;
     }
-    if (!ctc_unicode_norm_preflight_nfkc(utf16,
-                                         utf16_len,
+    if (!ctc_unicode_norm_preflight_nfkc(utf16, utf16_len,
                                          normalizer,
                                          &nfkc_len)) {
         goto done;
@@ -282,8 +278,7 @@ ctc_unicode_norm_nfkc_lower_icu(char *text, int32 text_len,
 
     nfkc_cap = nfkc_len + 1;
     nfkc = malloc2(nfkc_cap*SIZEOF(*nfkc));
-    if (!ctc_unicode_norm_nfkc(utf16,
-                               utf16_len,
+    if (!ctc_unicode_norm_nfkc(utf16, utf16_len,
                                normalizer,
                                nfkc,
                                nfkc_cap,
@@ -425,8 +420,7 @@ ctc_unicode_norm_transliterate_latin_icu(char *text, int32 text_len,
     if (!ctc_unicode_norm_open_latin_transliterator(&transliterator)) {
         return false;
     }
-    if (!ctc_unicode_norm_preflight_utf16_from_utf8(text,
-                                                    text_len,
+    if (!ctc_unicode_norm_preflight_utf16_from_utf8(text, text_len,
                                                     &source_len)) {
         utrans_close(transliterator);
         return false;
@@ -435,8 +429,7 @@ ctc_unicode_norm_transliterate_latin_icu(char *text, int32 text_len,
     source_cap = source_len + 1;
     source = malloc2(source_cap*SIZEOF(*source));
     ok = false;
-    if (!ctc_unicode_norm_utf16_from_utf8(text,
-                                          text_len,
+    if (!ctc_unicode_norm_utf16_from_utf8(text, text_len,
                                           source,
                                           source_cap,
                                           &source_len)) {
@@ -448,8 +441,7 @@ ctc_unicode_norm_transliterate_latin_icu(char *text, int32 text_len,
         bool needs_more;
 
         if (ctc_unicode_norm_transliterate_latin_try_cap(transliterator,
-                                                         source,
-                                                         source_len,
+                                                         source, source_len,
                                                          work_cap,
                                                          result,
                                                          &needs_more)) {
