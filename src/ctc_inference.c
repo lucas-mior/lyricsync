@@ -2325,8 +2325,7 @@ ctc_inference_test_rank3_rejects_mismatched_chunks(void) {
 
     ctc_inference_make_rank3_trim_input(&input, chunks, 2);
     if (!lrc_ctc_fake_inference_set_shape(&fake,
-                                          values,
-                                          LENGTH(values),
+                                          values, LENGTH(values),
                                           shape,
                                           3)) {
         fatal(ctc_inference_test_fail("set mismatched rank-3 emissions"));
