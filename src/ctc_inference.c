@@ -2113,8 +2113,7 @@ ctc_inference_test_rank3_repeated_boundary_frames(void) {
                                                2,
                                                LENGTH(expected));
     if (!lrc_ctc_fake_inference_set_shape(&fake,
-                                          values,
-                                          LENGTH(values),
+                                          values, LENGTH(values),
                                           shape,
                                           3)) {
         fatal(ctc_inference_test_fail("set repeated-boundary emissions"));
@@ -2158,8 +2157,7 @@ ctc_inference_test_progress_disabled_is_silent(void) {
 
     ctc_inference_make_rank3_trim_input(&input, chunks, 2);
     if (!lrc_ctc_fake_inference_set_shape(&fake,
-                                          values,
-                                          LENGTH(values),
+                                          values, LENGTH(values),
                                           shape,
                                           3)) {
         fatal(ctc_inference_test_fail("set silent progress emissions"));
@@ -2205,8 +2203,7 @@ ctc_inference_test_progress_counts_chunks(void) {
 
     ctc_inference_make_rank3_trim_input(&input, chunks, 2);
     if (!lrc_ctc_fake_inference_set_shape(&fake,
-                                          values,
-                                          LENGTH(values),
+                                          values, LENGTH(values),
                                           shape,
                                           3)) {
         fatal(ctc_inference_test_fail("set chunk progress emissions"));
@@ -2470,8 +2467,7 @@ ctc_inference_test_probabilities_to_log_probabilities(void) {
     shape[1] = 2;
 
     if (!lrc_ctc_emissions_copy_shape(&emissions,
-                                      values,
-                                      LENGTH(values),
+                                      values, LENGTH(values),
                                       shape,
                                       2,
                                       &result)) {
@@ -2514,8 +2510,7 @@ ctc_inference_test_rejects_invalid_probability_conversion(void) {
     shape[0] = 1;
     shape[1] = 2;
     if (!lrc_ctc_emissions_copy_shape(&emissions,
-                                      values,
-                                      LENGTH(values),
+                                      values, LENGTH(values),
                                       shape,
                                       2,
                                       &result)) {
