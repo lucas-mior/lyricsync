@@ -1714,8 +1714,7 @@ lrc_lyrics_preprocess_language_is(LrcLyricsPreprocessOptions *options,
 
     return STREQUAL(options->language,
                     options->language_len,
-                    language,
-                    strlen32(language));
+                    language, strlen32(language));
 }
 
 static enum LrcLyricsPreprocessSplitSize
