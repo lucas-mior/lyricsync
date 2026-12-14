@@ -1090,8 +1090,7 @@ ctc_text_reference_apply_mappings_rune(CtcTextUtf8Transform *transform,
 static bool
 ctc_text_reference_apply_mappings(char *text, int32 text_len,
                                   CtcUnicodeNormResult *result) {
-    return ctc_text_utf8_transform_run(text,
-                                       text_len,
+    return ctc_text_utf8_transform_run(text, text_len,
                                        result,
                                        ctc_text_reference_apply_mappings_rune,
                                        NULL,
