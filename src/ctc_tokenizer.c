@@ -692,8 +692,9 @@ lrc_ctc_tokenizer_add_token(LrcCtcTokenizer *tokenizer, char *token_text,
 }
 
 static bool
-lrc_ctc_tokenizer_parse_text(LrcCtcTokenizer *tokenizer, char *text,
-                             int32 text_len, char *path,
+lrc_ctc_tokenizer_parse_text(LrcCtcTokenizer *tokenizer,
+                             char *text, int32 text_len,
+                             char *path,
                              LrcCtcTokenizerResult *result) {
     int32 line_start = 0;
     int32 line_index = 0;

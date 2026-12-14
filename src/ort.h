@@ -100,8 +100,8 @@ static void ort_tensor_init_empty(OrtTensor *tensor);
 static bool ort_tensor_shape_element_count(int64 *shape, int32 shape_len,
                                            int64 *element_count);
 static bool ort_tensor_create_f32(OrtContext *context, OrtTensor *tensor,
-                                  float *data, int64 data_len, int64 *shape,
-                                  int32 shape_len);
+                                  float *data, int64 data_len,
+                                  int64 *shape, int32 shape_len);
 static bool ort_model_run_f32(OrtContext *context, OrtModel *model,
                               OrtTensor *input, OrtTensor *output);
 static void ort_tensor_destroy(OrtContext *context, OrtTensor *tensor);

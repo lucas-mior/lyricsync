@@ -500,8 +500,8 @@ lrc_ctc_debug_dump_write_byte(LrcCtcDebugDumpWriter *writer, char byte) {
 }
 
 static void
-lrc_ctc_debug_dump_write_escaped_text(LrcCtcDebugDumpWriter *writer, char *text,
-                                      int32 text_len) {
+lrc_ctc_debug_dump_write_escaped_text(LrcCtcDebugDumpWriter *writer,
+                                      char *text, int32 text_len) {
     static char hex[] = "0123456789ABCDEF";
 
     if ((writer == NULL) || (writer->file == NULL) || !writer->ok) {
@@ -930,8 +930,8 @@ lrc_pipeline_debug_dump_token(LrcCtcTokenizer *tokenizer, int32 token_id) {
 
 static void
 lrc_ctc_debug_dump_write_text_section(LrcCtcDebugDumpWriter *writer,
-                                      char *section_name, char *text,
-                                      int32 text_len) {
+                                      char *section_name,
+                                      char *text, int32 text_len) {
     lrc_ctc_debug_dump_write_section(writer, section_name);
     lrc_ctc_debug_dump_printf(writer, "text=");
     lrc_ctc_debug_dump_write_nullable_text(writer, text, text_len);
@@ -1786,8 +1786,9 @@ lrc_pipeline_audio_find_silence_start(float *samples, int64 sample_count,
 }
 
 static bool
-lrc_pipeline_output_line_set_timestamped(LrcOutputLine *line, char *text,
-                                         int32 text_len, float seconds,
+lrc_pipeline_output_line_set_timestamped(LrcOutputLine *line,
+                                         char *text, int32 text_len,
+                                         float seconds,
                                          LrcPipelineGenerateResult *result) {
     LrcFormatResult format_result;
     int32 hundredths;

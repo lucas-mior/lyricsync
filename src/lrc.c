@@ -138,8 +138,9 @@ lrc_timestamp_hundredths_from_seconds(float seconds,
 }
 
 static bool
-lrc_format_timestamp_hundredths(int32 timestamp_hundredths, char *buffer,
-                                int32 buffer_len, int32 *formatted_len,
+lrc_format_timestamp_hundredths(int32 timestamp_hundredths,
+                                char *buffer, int32 buffer_len,
+                                int32 *formatted_len,
                                 LrcFormatResult *result) {
     int32 minutes;
     int32 seconds;
@@ -191,8 +192,8 @@ lrc_format_timestamp_hundredths(int32 timestamp_hundredths, char *buffer,
 
 static bool
 lrc_format_timestamped_line_hundredths(String *builder,
-                                       int32 timestamp_hundredths, char *text,
-                                       int32 text_len,
+                                       int32 timestamp_hundredths,
+                                       char *text, int32 text_len,
                                        LrcFormatResult *result) {
     char timestamp[32];
     int32 timestamp_len;
@@ -880,8 +881,9 @@ lrc_format_timestamp_seconds(float seconds, char *buffer, int32 buffer_len,
 }
 
 static bool
-lrc_format_timestamped_line(String *builder, float seconds, char *text,
-                            int32 text_len, LrcFormatResult *result) {
+lrc_format_timestamped_line(String *builder, float seconds,
+                            char *text, int32 text_len,
+                            LrcFormatResult *result) {
     int32 timestamp_hundredths;
 
     if (result) {
@@ -910,8 +912,8 @@ lrc_test_fail(char *name) {
 static void
 lrc_test_assert_line(LrcParsedFile *parsed, int32 line_index,
                      enum LrcParsedLineKind expected_kind,
-                     int32 expected_hundredths, char *expected_text,
-                     int32 expected_text_len) {
+                     int32 expected_hundredths,
+                     char *expected_text, int32 expected_text_len) {
     LrcParsedLine *line;
 
     ASSERT_BETWEEN(line_index, 0, parsed->line_count - 1);
@@ -1065,8 +1067,8 @@ lrc_test_duplicate_timestamps_are_preserved(void) {
 }
 
 static void
-lrc_test_assert_timestamp(int32 timestamp_hundredths, char *expected,
-                          int32 expected_len) {
+lrc_test_assert_timestamp(int32 timestamp_hundredths,
+                          char *expected, int32 expected_len) {
     LrcFormatResult result;
     char buffer[32];
     int32 len;
@@ -1223,8 +1225,8 @@ lrc_test_format_reject_bad_inputs(void) {
 
 static void
 lrc_test_set_output_line(LrcOutputLine *line, enum LrcOutputLineKind kind,
-                         int32 timestamp_hundredths, char *text,
-                         int32 text_len) {
+                         int32 timestamp_hundredths,
+                         char *text, int32 text_len) {
     line->text = text;
     line->text_len = text_len;
     line->timestamp_hundredths = timestamp_hundredths;

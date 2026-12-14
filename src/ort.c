@@ -685,8 +685,9 @@ ort_tensor_shape_element_count(int64 *shape, int32 shape_len,
 }
 
 static bool
-ort_tensor_create_f32(OrtContext *context, OrtTensor *tensor, float *data,
-                      int64 data_len, int64 *shape, int32 shape_len) {
+ort_tensor_create_f32(OrtContext *context, OrtTensor *tensor,
+                      float *data, int64 data_len,
+                      int64 *shape, int32 shape_len) {
     OrtApi *api;
     OrtStatus *status;
     OrtMemoryInfo *memory_info;

@@ -172,8 +172,8 @@ mdx_input_tensor_len(MdxConfig *config) {
 
 static bool
 mdx_pack_input(MdxConfig *config, StftPlan *stft_plan, float *left,
-               float *right, int64 frame_count, float *tensor,
-               int64 tensor_len) {
+               float *right, int64 frame_count,
+               float *tensor, int64 tensor_len) {
     float *left_real;
     float *left_imag;
     float *right_real;
@@ -296,8 +296,9 @@ mdx_model_info_init_empty(MdxModelInfo *info) {
 }
 
 static bool
-mdx_unpack_output(MdxConfig *config, StftPlan *stft_plan, float *tensor,
-                  int64 tensor_len, float *left, float *right,
+mdx_unpack_output(MdxConfig *config, StftPlan *stft_plan,
+                  float *tensor, int64 tensor_len,
+                  float *left, float *right,
                   int64 frame_count) {
     float *left_real;
     float *left_imag;

@@ -66,7 +66,8 @@ static void lrc_ctc_tokenizer_destroy(LrcCtcTokenizer *tokenizer);
 static void lrc_ctc_tokenizer_result_init(LrcCtcTokenizerResult *result);
 static bool lrc_ctc_tokenizer_load_file(LrcCtcTokenizer *tokenizer, char *path,
                                         LrcCtcTokenizerResult *result);
-static bool lrc_ctc_tokenizer_token_id(LrcCtcTokenizer *tokenizer, char *token,
-                                       int32 token_len, int32 *id);
+static bool lrc_ctc_tokenizer_token_id(LrcCtcTokenizer *tokenizer,
+                                       char *token, int32 token_len,
+                                       int32 *id);
 
 #endif /* CTC_TOKENIZER_H */
