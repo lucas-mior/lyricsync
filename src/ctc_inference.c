@@ -720,8 +720,7 @@ ctc_emissions_build_trimmed_output(
                                              input,
                                              values,
                                              value_count,
-                                             shape,
-                                             shape_len,
+                                             shape, shape_len,
                                              print_progress,
                                              result)) {
         return false;
