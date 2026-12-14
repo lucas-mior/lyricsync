@@ -1238,8 +1238,7 @@ ctc_text_reference_collapse_spaces_rune(CtcTextUtf8Transform *transform,
 static bool
 ctc_text_reference_collapse_spaces(char *text, int32 text_len,
                                    CtcUnicodeNormResult *result) {
-    return ctc_text_utf8_transform_run(text,
-                                       text_len,
+    return ctc_text_utf8_transform_run(text, text_len,
                                        result,
                                        ctc_text_reference_collapse_spaces_rune,
                                        NULL,
