@@ -7041,8 +7041,7 @@ ctc_align_test_words_keep_repeated_token_positions(void) {
     LrcCtcAlignResult result;
     char text[] = "aa\n";
 
-    if (!ctc_align_load_tokenized_lyrics(text,
-                                         strlen32(text),
+    if (!ctc_align_load_tokenized_lyrics(text, strlen32(text),
                                          &lyrics,
                                          &normalized,
                                          &tokenizer,
@@ -7278,8 +7277,7 @@ ctc_align_test_word_spans_reject_bad_inputs(void) {
     }
     ASSERT(result.header.result_error == LS_ERROR_CTC_ALIGN_INVALID_ARGUMENT);
 
-    if (!ctc_align_load_tokenized_lyrics(text,
-                                         strlen32(text),
+    if (!ctc_align_load_tokenized_lyrics(text, strlen32(text),
                                          &lyrics,
                                          &normalized,
                                          &tokenizer,
@@ -7433,8 +7431,7 @@ ctc_align_test_line_timestamps_from_generated_words(void) {
     LrcCtcAlignResult result;
     char text[] = "Alpha beta\n\nGamma!\n!!!\nDelta\n";
 
-    if (!ctc_align_load_tokenized_lyrics(text,
-                                         strlen32(text),
+    if (!ctc_align_load_tokenized_lyrics(text, strlen32(text),
                                          &lyrics,
                                          &normalized,
                                          &tokenizer,
