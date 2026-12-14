@@ -1211,8 +1211,7 @@ ctc_text_reference_remove_numbers(char *text, int32 text_len,
     context.text_len = text_len;
     context.run_start = -1;
 
-    return ctc_text_utf8_transform_run(text,
-                                       text_len,
+    return ctc_text_utf8_transform_run(text, text_len,
                                        result,
                                        ctc_text_reference_remove_numbers_rune,
                                        ctc_text_reference_remove_numbers_finish,
