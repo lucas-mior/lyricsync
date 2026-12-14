@@ -278,8 +278,7 @@ lrc_lyrics_normalized_append_bytes(LrcLyricsNormalized *normalized,
 
     ctc_text_normalized_writer(&writer, normalized);
     return ctc_text_mapped_writer_append_bytes(&writer,
-                                               bytes,
-                                               bytes_len,
+                                               bytes, bytes_len,
                                                line_index,
                                                source_start,
                                                source_end);
@@ -2149,46 +2148,38 @@ ctc_text_reference_totals_mark_case(CtcTextReferenceFixtureTotals *totals,
     if (ctc_text_reference_field_equal(value, value_len, "plain_english")) {
         current->case_id = CTC_TEXT_REFERENCE_CASE_PLAIN_ENGLISH;
         totals->saw_plain_english = true;
-    } else if (ctc_text_reference_field_equal(value,
-                                              value_len,
+    } else if (ctc_text_reference_field_equal(value, value_len,
                                               "apostrophes")) {
         current->case_id = CTC_TEXT_REFERENCE_CASE_APOSTROPHES;
         totals->saw_apostrophes = true;
-    } else if (ctc_text_reference_field_equal(value,
-                                              value_len,
+    } else if (ctc_text_reference_field_equal(value, value_len,
                                               "punctuation_digits")) {
         current->case_id = CTC_TEXT_REFERENCE_CASE_PUNCTUATION_DIGITS;
         totals->saw_punctuation_digits = true;
     } else if (ctc_text_reference_field_equal(value, value_len, "accents")) {
         current->case_id = CTC_TEXT_REFERENCE_CASE_ACCENTS;
         totals->saw_accents = true;
-    } else if (ctc_text_reference_field_equal(value,
-                                              value_len,
+    } else if (ctc_text_reference_field_equal(value, value_len,
                                               "brackets_blank_lines")) {
         current->case_id = CTC_TEXT_REFERENCE_CASE_BRACKETS_BLANK_LINES;
         totals->saw_brackets_blank_lines = true;
-    } else if (ctc_text_reference_field_equal(value,
-                                              value_len,
+    } else if (ctc_text_reference_field_equal(value, value_len,
                                               "english_char")) {
         current->case_id = CTC_TEXT_REFERENCE_CASE_ENGLISH_CHAR;
         totals->saw_english_char = true;
-    } else if (ctc_text_reference_field_equal(value,
-                                              value_len,
+    } else if (ctc_text_reference_field_equal(value, value_len,
                                               "japanese_force_char")) {
         current->case_id = CTC_TEXT_REFERENCE_CASE_JAPANESE_FORCE_CHAR;
         totals->saw_japanese_force_char = true;
-    } else if (ctc_text_reference_field_equal(value,
-                                              value_len,
+    } else if (ctc_text_reference_field_equal(value, value_len,
                                               "chinese_force_char")) {
         current->case_id = CTC_TEXT_REFERENCE_CASE_CHINESE_FORCE_CHAR;
         totals->saw_chinese_force_char = true;
-    } else if (ctc_text_reference_field_equal(value,
-                                              value_len,
+    } else if (ctc_text_reference_field_equal(value, value_len,
                                               "portuguese_soltasbruxa")) {
         current->case_id = CTC_TEXT_REFERENCE_CASE_PORTUGUESE_SOLTASBRUXA;
         totals->saw_portuguese_soltasbruxa = true;
-    } else if (ctc_text_reference_field_equal(value,
-                                              value_len,
+    } else if (ctc_text_reference_field_equal(value, value_len,
                                               "german_ich_will")) {
         current->case_id = CTC_TEXT_REFERENCE_CASE_GERMAN_ICH_WILL;
         totals->saw_german_ich_will = true;
@@ -2244,8 +2235,7 @@ ctc_text_reference_parse_field(CtcTextReferenceFixtureTotals *totals,
         ASSERT(ctc_text_reference_field_equal(value, value_len, "word")
                || ctc_text_reference_field_equal(value, value_len, "char"));
         current->saw_split_size = true;
-    } else if (ctc_text_reference_field_equal(field,
-                                              field_len,
+    } else if (ctc_text_reference_field_equal(field, field_len,
                                               "effective_split_size")) {
         ASSERT(current->in_fixture);
         ASSERT(ctc_text_reference_field_equal(value, value_len, "word")
@@ -2266,12 +2256,10 @@ ctc_text_reference_parse_field(CtcTextReferenceFixtureTotals *totals,
         ASSERT(current->in_fixture);
         if (current->case_id == CTC_TEXT_REFERENCE_CASE_PLAIN_ENGLISH) {
             if (current->normalized_count == 0) {
-                ASSERT(ctc_text_reference_field_equal(value,
-                                                      value_len,
+                ASSERT(ctc_text_reference_field_equal(value, value_len,
                                                       "68656c6c6f"));
             } else if (current->normalized_count == 1) {
-                ASSERT(ctc_text_reference_field_equal(value,
-                                                      value_len,
+                ASSERT(ctc_text_reference_field_equal(value, value_len,
                                                       "776f726c64"));
             }
         }
@@ -2280,31 +2268,26 @@ ctc_text_reference_parse_field(CtcTextReferenceFixtureTotals *totals,
         ASSERT(current->in_fixture);
         if (current->case_id == CTC_TEXT_REFERENCE_CASE_PLAIN_ENGLISH) {
             if (current->tokens_count == 0) {
-                ASSERT(ctc_text_reference_field_equal(value,
-                                                      value_len,
+                ASSERT(ctc_text_reference_field_equal(value, value_len,
                                                       "682065206c206c206f"));
             } else if (current->tokens_count == 1) {
-                ASSERT(ctc_text_reference_field_equal(value,
-                                                      value_len,
+                ASSERT(ctc_text_reference_field_equal(value, value_len,
                                                       "77206f2072206c2064"));
             }
         }
         current->tokens_count += 1;
-    } else if (ctc_text_reference_field_equal(field,
-                                              field_len,
+    } else if (ctc_text_reference_field_equal(field, field_len,
                                               "edges_tokens")) {
         ASSERT(current->in_fixture);
         current->edges_tokens_count += 1;
     } else if (ctc_text_reference_field_equal(field, field_len, "edges_text")) {
         ASSERT(current->in_fixture);
         current->edges_text_count += 1;
-    } else if (ctc_text_reference_field_equal(field,
-                                              field_len,
+    } else if (ctc_text_reference_field_equal(field, field_len,
                                               "segment_tokens")) {
         ASSERT(current->in_fixture);
         current->segment_tokens_count += 1;
-    } else if (ctc_text_reference_field_equal(field,
-                                              field_len,
+    } else if (ctc_text_reference_field_equal(field, field_len,
                                               "segment_text")) {
         ASSERT(current->in_fixture);
         current->segment_text_count += 1;
