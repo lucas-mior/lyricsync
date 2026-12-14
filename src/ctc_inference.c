@@ -1707,8 +1707,7 @@ ctc_inference_test_fake_rank3(void) {
 
     ctc_inference_make_rank3_trim_input(&input, chunks, 2);
     if (!lrc_ctc_fake_inference_set_shape(&fake,
-                                          values,
-                                          LENGTH(values),
+                                          values, LENGTH(values),
                                           shape,
                                           3)) {
         fatal(ctc_inference_test_fail("set fake rank-3 emissions"));
@@ -1757,8 +1756,7 @@ ctc_inference_test_rank3_extension_truncated(void) {
 
     ctc_inference_make_rank3_trim_input(&input, chunks, 1);
     if (!lrc_ctc_fake_inference_set_shape(&fake,
-                                          values,
-                                          LENGTH(values),
+                                          values, LENGTH(values),
                                           shape,
                                           3)) {
         fatal(ctc_inference_test_fail("set padded rank-3 emissions"));
@@ -1868,8 +1866,7 @@ ctc_inference_test_rank3_probability_trim_before_convert(void) {
 
     ctc_inference_make_rank3_trim_input(&input, chunks, 2);
     if (!lrc_ctc_fake_inference_set_shape(&fake,
-                                          values,
-                                          LENGTH(values),
+                                          values, LENGTH(values),
                                           shape,
                                           3)) {
         fatal(ctc_inference_test_fail("set rank-3 probabilities"));
@@ -1935,8 +1932,7 @@ ctc_inference_test_rank3_accepts_short_model_length(void) {
     chunk.kept_emission_count = 4;
 
     if (!lrc_ctc_fake_inference_set_shape(&fake,
-                                          values,
-                                          LENGTH(values),
+                                          values, LENGTH(values),
                                           shape,
                                           3)) {
         fatal(ctc_inference_test_fail("set short actual rank-3 output"));
@@ -1995,10 +1991,8 @@ ctc_inference_test_rank3_accepts_wav2vec_chunk_length(void) {
                                                1,
                                                LENGTH(expected));
     if (!lrc_ctc_fake_inference_set_shape(&fake,
-                                          values,
-                                          LENGTH(values),
-                                          shape,
-                                          3)) {
+                                          values, LENGTH(values),
+                                          shape, 3)) {
         fatal(ctc_inference_test_fail("set actual wav2vec rank-3 output"));
     }
     lrc_ctc_fake_inference_backend(&fake, &backend);
