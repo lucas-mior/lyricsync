@@ -20,9 +20,8 @@ typedef struct LrcCtcAssets {
     bool validated;
 } LrcCtcAssets;
 
-static void lrc_ctc_assets_result_init(LrcCtcAssetsResult *result);
-static bool lrc_ctc_assets_validate(LrcCtcAssets *assets,
-                                    LrcCtcAssetsConfig *config,
-                                    LrcCtcAssetsResult *result);
+static void lrc_ctc_assets_result_init(LrcCtcAssetsResult *);
+static bool lrc_ctc_assets_validate(LrcCtcAssets *, LrcCtcAssetsConfig *,
+                                    LrcCtcAssetsResult *);
 
 #endif /* CTC_ASSETS_H */

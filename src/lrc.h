@@ -65,28 +65,25 @@ typedef struct LrcParsedFile {
     int32 blank_line_count;
 } LrcParsedFile;
 
-static void lrc_format_result_init(LrcFormatResult *result);
-static void lrc_write_result_init(LrcWriteResult *result);
-static bool lrc_timestamp_hundredths_from_seconds(float seconds,
-                                                  int32 *timestamp_hundredths,
-                                                  LrcFormatResult *result);
+static void lrc_format_result_init(LrcFormatResult *);
+static void lrc_write_result_init(LrcWriteResult *);
+static bool lrc_timestamp_hundredths_from_seconds(float, int32 *,
+                                                  LrcFormatResult *);
 static bool lrc_format_timestamp_hundredths(int32 timestamp_hundredths,
-                                            char *buffer, int32 buffer_len,
-                                            int32 *formatted_len,
-                                            LrcFormatResult *result);
-static bool lrc_format_timestamped_line_hundredths(String *builder,
+                                            char *, int32 buffer_len,
+                                            int32 *, LrcFormatResult *);
+static bool lrc_format_timestamped_line_hundredths(String *,
                                                    int32 timestamp_hundredths,
-                                                   char *text, int32 text_len,
-                                                   LrcFormatResult *result);
+                                                   char *, int32 text_len,
+                                                   LrcFormatResult *);
 #if TESTING
-static void lrc_parse_result_init(LrcParseResult *result);
-static void lrc_parsed_file_destroy(LrcParsedFile *parsed);
-static bool lrc_parse_text(LrcParsedFile *parsed, char *text, int32 text_len,
-                           LrcParseResult *result);
+static void lrc_parse_result_init(LrcParseResult *);
+static void lrc_parsed_file_destroy(LrcParsedFile *);
+static bool lrc_parse_text(LrcParsedFile *, char *, int32, LrcParseResult *);
 #endif
-static bool lrc_format_output_lines(String *builder, LrcOutputLine *lines,
-                                    int32 line_count, LrcWriteResult *result);
-static bool lrc_write_output_file(char *path, LrcOutputLine *lines,
-                                  int32 line_count, LrcWriteResult *result);
+static bool lrc_format_output_lines(String *, LrcOutputLine *, int32,
+                                    LrcWriteResult *);
+static bool lrc_write_output_file(char *, LrcOutputLine *, int32,
+                                  LrcWriteResult *);
 
 #endif /* LRC_H */

@@ -83,27 +83,25 @@ typedef struct AudioTestSineOptions {
     float amplitude;
 } AudioTestSineOptions;
 
-static void audio_test_sine_options_init(AudioTestSineOptions *options);
-static bool audio_test_generate_sine_wav(char *path,
-                                         AudioTestSineOptions *options,
+static void audio_test_sine_options_init(AudioTestSineOptions *);
+static bool audio_test_generate_sine_wav(char *path, AudioTestSineOptions *,
                                          char *ffmpeg_path);
-static void audio_file_info_init(AudioFileInfo *info);
-static bool audio_file_info_read(AudioFileInfo *info, char *path,
+static void audio_file_info_init(AudioFileInfo *);
+static bool audio_file_info_read(AudioFileInfo *, char *path,
                                  char *ffprobe_path);
-static bool audio_read_file(AudioBuffer *audio, char *path, char *ffmpeg_path);
+static bool audio_read_file(AudioBuffer *, char *path, char *ffmpeg_path);
 #endif
 
-static void audio_io_format_init(AudioIoFormat *format);
-static bool audio_io_format_valid(AudioIoFormat *format);
-static void audio_buffer_init(AudioBuffer *audio);
-static void audio_buffer_destroy(AudioBuffer *audio);
-static bool audio_check_ffmpeg(char *ffmpeg_path);
+static void audio_io_format_init(AudioIoFormat *);
+static bool audio_io_format_valid(AudioIoFormat *);
+static void audio_buffer_init(AudioBuffer *);
+static void audio_buffer_destroy(AudioBuffer *);
+static bool audio_check_ffmpeg(char *);
 static bool audio_can_decode_file(char *path, char *ffmpeg_path);
-static bool audio_read_file_format(AudioBuffer *audio, char *path,
-                                   AudioIoFormat *format, char *ffmpeg_path);
-static bool audio_write_file_format(AudioBuffer *audio, char *path,
-                                    char *container_format,
-                                    AudioIoFormat *output_format,
+static bool audio_read_file_format(AudioBuffer *, char *path, AudioIoFormat *,
+                                   char *ffmpeg_path);
+static bool audio_write_file_format(AudioBuffer *, char *path,
+                                    char *container_format, AudioIoFormat *,
                                     char *ffmpeg_path);
 
 #endif /* AUDIO_H */

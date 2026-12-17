@@ -1521,8 +1521,7 @@ lrc_test_output_lines_from_parsed(LrcParsedFile *parsed, LrcOutputLine *lines) {
         lrc_test_set_output_line(lines + i,
                                  kind,
                                  parsed_line->timestamp_hundredths,
-                                 parsed_line->text,
-                                 parsed_line->text_len);
+                                 parsed_line->text, parsed_line->text_len);
     }
 
     return;

@@ -1348,10 +1348,8 @@ lrc_ctc_onnx_inference_run(void *backend, LrcCtcModelInput *input,
     ort_tensor_init_empty(&output_tensor);
     if (!ort_tensor_create_f32(&onnx->context,
                                &input_tensor,
-                               input->samples,
-                               input->sample_count,
-                               input->shape,
-                               input->shape_len)) {
+                               input->samples, input->sample_count,
+                               input->shape, input->shape_len)) {
         lrc_ctc_inference_result_set(result,
                                      LS_ERROR_CTC_INFERENCE_BACKEND_FAILED,
                                      "could not create CTC ONNX input tensor",

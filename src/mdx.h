@@ -74,24 +74,20 @@ typedef struct MdxModelInfo {
     bool output_shape_dynamic;
 } MdxModelInfo;
 
-static void mdx_config_init(MdxConfig *config);
-static bool mdx_config_prepare(MdxConfig *config);
-static int64 mdx_input_tensor_len(MdxConfig *config);
-static bool mdx_pack_input(MdxConfig *config, StftPlan *stft_plan, float *left,
+static void mdx_config_init(MdxConfig *);
+static bool mdx_config_prepare(MdxConfig *);
+static int64 mdx_input_tensor_len(MdxConfig *);
+static bool mdx_pack_input(MdxConfig *, StftPlan *, float *left,
                            float *right, int64 frame_count,
                            float *tensor, int64 tensor_len);
-static bool mdx_unpack_output(MdxConfig *config, StftPlan *stft_plan,
-                              float *tensor, int64 tensor_len, float *left,
-                              float *right, int64 frame_count);
-static bool mdx_process_song_with_progress(MdxConfig *config,
-                                           StftPlan *stft_plan,
-                                           OrtContext *ort_context,
-                                           OrtModel *ort_model,
+static bool mdx_unpack_output(MdxConfig *, StftPlan *,
+                              float *tensor, int64 tensor_len,
+                              float *left, float *right, int64 frame_count);
+static bool mdx_process_song_with_progress(MdxConfig *, StftPlan *,
+                                           OrtContext *, OrtModel *,
                                            AudioBuffer *input,
-                                           AudioBuffer *output,
-                                           bool print_progress);
-static void mdx_model_info_init_empty(MdxModelInfo *info);
-static bool mdx_model_inspect(MdxModelInfo *info, MdxConfig *config,
-                              OrtModel *model);
+                                           AudioBuffer *output, bool);
+static void mdx_model_info_init_empty(MdxModelInfo *);
+static bool mdx_model_inspect(MdxModelInfo *, MdxConfig *, OrtModel *);
 
 #endif /* MDX_H */

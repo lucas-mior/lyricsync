@@ -727,11 +727,10 @@ ort_tensor_create_f32(OrtContext *context, OrtTensor *tensor,
     element_type = ONNX_TENSOR_ELEMENT_DATA_TYPE_FLOAT;
     data_size = (size_t)(data_len*SIZEOF(*data));
     ort_shape_len = (size_t)shape_len;
-    status =
-        api->CreateTensorWithDataAsOrtValue(memory_info, data, data_size,
-                                            (int64_t const *)ort_shape,
-                                            ort_shape_len,
-                                            element_type, value_out);
+    status = api->CreateTensorWithDataAsOrtValue(memory_info, data, data_size,
+                                                  (int64_t const *)ort_shape,
+                                                  ort_shape_len,
+                                                  element_type, value_out);
     if (!ort_check(context, status, "creating ONNX float32 tensor")) {
         ort_tensor_init_empty(tensor);
         return false;

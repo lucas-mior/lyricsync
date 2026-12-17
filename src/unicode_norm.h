@@ -13,11 +13,10 @@ typedef struct CtcUnicodeNormResult {
     bool used_icu;
 } CtcUnicodeNormResult;
 
-static void ctc_unicode_norm_result_init(CtcUnicodeNormResult *result);
-static void ctc_unicode_norm_result_destroy(CtcUnicodeNormResult *result);
-static bool ctc_unicode_norm_nfkc_lower(char *text, int32 text_len,
-                                        CtcUnicodeNormResult *result);
-static bool ctc_unicode_norm_transliterate_latin(char *text, int32 text_len,
-                                                 CtcUnicodeNormResult *result);
+static void ctc_unicode_norm_result_init(CtcUnicodeNormResult *);
+static void ctc_unicode_norm_result_destroy(CtcUnicodeNormResult *);
+static bool ctc_unicode_norm_nfkc_lower(char *, int32, CtcUnicodeNormResult *);
+static bool ctc_unicode_norm_transliterate_latin(char *, int32,
+                                                 CtcUnicodeNormResult *);
 
 #endif /* UNICODE_NORM_H */

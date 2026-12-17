@@ -13,12 +13,12 @@ typedef struct FftwRealPlan {
     void *inverse_plan;
 } FftwRealPlan;
 
-static void fftw_real_plan_init_empty(FftwRealPlan *plan);
-static bool fftw_real_plan_init(FftwRealPlan *plan, int32 n_fft);
-static bool fftw_real_forward(FftwRealPlan *plan, float *input,
+static void fftw_real_plan_init_empty(FftwRealPlan *);
+static bool fftw_real_plan_init(FftwRealPlan *, int32);
+static bool fftw_real_forward(FftwRealPlan *, float *input,
                               float *output_real, float *output_imag);
-static bool fftw_real_inverse(FftwRealPlan *plan, float *input_real,
+static bool fftw_real_inverse(FftwRealPlan *, float *input_real,
                               float *input_imag, float *output);
-static void fftw_real_plan_destroy(FftwRealPlan *plan);
+static void fftw_real_plan_destroy(FftwRealPlan *);
 
 #endif /* FFTW_H */

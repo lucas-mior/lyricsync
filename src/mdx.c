@@ -592,8 +592,7 @@ mdx_process_song_with_progress(MdxConfig *config, StftPlan *stft_plan,
             }
             if (!mdx_unpack_output(config,
                                    stft_plan,
-                                   output_tensor.data,
-                                   output_tensor.data_len,
+                                   output_tensor.data, output_tensor.data_len,
                                    window_output_left,
                                    window_output_right,
                                    config->chunk_size)) {

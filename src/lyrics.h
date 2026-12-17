@@ -30,9 +30,8 @@ typedef struct LrcLyricsLoadResult {
     int32 byte_offset;
 } LrcLyricsLoadResult;
 
-static void lrc_lyrics_destroy(LrcLyrics *lyrics);
-static void lrc_lyrics_load_result_init(LrcLyricsLoadResult *result);
-static bool lrc_lyrics_load_file(LrcLyrics *lyrics, char *path,
-                                 LrcLyricsLoadResult *result);
+static void lrc_lyrics_destroy(LrcLyrics *);
+static void lrc_lyrics_load_result_init(LrcLyricsLoadResult *);
+static bool lrc_lyrics_load_file(LrcLyrics *, char *, LrcLyricsLoadResult *);
 
 #endif /* LYRICS_FILE_H */

@@ -77,19 +77,17 @@ typedef struct LrcCtcModelInput {
     bool chunked;
 } LrcCtcModelInput;
 
-static void lrc_ctc_model_config_init(LrcCtcModelConfig *config);
-static void lrc_ctc_model_input_result_init(LrcCtcModelInputResult *result);
-static void lrc_ctc_model_input_destroy(LrcCtcModelInput *input);
-static bool lrc_ctc_model_samples_to_emission_frames(
-    int64 sample_count, int32 inputs_to_logits_ratio, int64 *frame_count);
-static bool lrc_ctc_model_samples_to_emission_frames_floor(
-    int64 sample_count, int32 inputs_to_logits_ratio, int64 *frame_count);
-static bool lrc_ctc_model_input_prepare(LrcCtcModelInput *input,
-                                        LrcCtcAudio *audio,
-                                        LrcCtcModelConfig *config,
-                                        LrcCtcModelInputResult *result);
-static bool lrc_ctc_model_input_validate_model_io(
-    LrcCtcModelInput *input, LrcCtcModelIoInfo *info,
-    LrcCtcModelInputResult *result);
+static void lrc_ctc_model_config_init(LrcCtcModelConfig *);
+static void lrc_ctc_model_input_result_init(LrcCtcModelInputResult *);
+static void lrc_ctc_model_input_destroy(LrcCtcModelInput *);
+static bool lrc_ctc_model_samples_to_emission_frames(int64, int32, int64 *);
+static bool lrc_ctc_model_samples_to_emission_frames_floor(int64,
+                                                           int32, int64 *);
+static bool lrc_ctc_model_input_prepare(LrcCtcModelInput *, LrcCtcAudio *,
+                                        LrcCtcModelConfig *,
+                                        LrcCtcModelInputResult *);
+static bool lrc_ctc_model_input_validate_model_io(LrcCtcModelInput *,
+                                                  LrcCtcModelIoInfo *,
+                                                  LrcCtcModelInputResult *);
 
 #endif /* CTC_MODEL_H */

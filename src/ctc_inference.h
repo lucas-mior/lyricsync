@@ -82,37 +82,32 @@ typedef struct LrcCtcOnnxInference {
     bool loaded;
 } LrcCtcOnnxInference;
 
-static void lrc_ctc_inference_result_init(LrcCtcInferenceResult *result);
-static void lrc_ctc_emissions_destroy(LrcCtcEmissions *emissions);
-static bool lrc_ctc_emissions_copy_shape(LrcCtcEmissions *emissions,
-                                         float *values, int64 value_count,
-                                         int64 *shape, int32 shape_len,
-                                         LrcCtcInferenceResult *result);
+static void lrc_ctc_inference_result_init(LrcCtcInferenceResult *);
+static void lrc_ctc_emissions_destroy(LrcCtcEmissions *);
+static bool lrc_ctc_emissions_copy_shape(LrcCtcEmissions *, float *, int64,
+                                         int64 *, int32,
+                                         LrcCtcInferenceResult *);
 static bool lrc_ctc_emissions_convert_to_log_probabilities(
-    LrcCtcEmissions *emissions, enum LrcCtcEmissionValuesKind values_kind,
-    LrcCtcInferenceResult *result);
-static bool lrc_ctc_inference_run(LrcCtcInferenceBackend *backend,
-                                  LrcCtcModelInput *input,
-                                  LrcCtcEmissions *emissions,
-                                  LrcCtcInferenceResult *result);
+    LrcCtcEmissions *, enum LrcCtcEmissionValuesKind,
+    LrcCtcInferenceResult *);
+static bool lrc_ctc_inference_run(LrcCtcInferenceBackend *, LrcCtcModelInput *,
+                                  LrcCtcEmissions *, LrcCtcInferenceResult *);
 
 #if TESTING
-static bool lrc_ctc_fake_inference_set_shape(LrcCtcFakeInference *fake,
-                                             float *values, int64 value_count,
-                                             int64 *shape, int32 shape_len);
-static bool lrc_ctc_fake_inference_set(LrcCtcFakeInference *fake, float *values,
+static bool lrc_ctc_fake_inference_set_shape(LrcCtcFakeInference *, float *,
+                                             int64, int64 *, int32);
+static bool lrc_ctc_fake_inference_set(LrcCtcFakeInference *, float *,
                                        int64 frame_count,
                                        int64 vocabulary_size);
-static void lrc_ctc_fake_inference_backend(LrcCtcFakeInference *fake,
-                                           LrcCtcInferenceBackend *backend);
+static void lrc_ctc_fake_inference_backend(LrcCtcFakeInference *,
+                                           LrcCtcInferenceBackend *);
 #endif
 
-static void lrc_ctc_onnx_inference_destroy(LrcCtcOnnxInference *onnx);
-static bool lrc_ctc_onnx_inference_load(LrcCtcOnnxInference *onnx,
-                                        char *model_path,
-                                        OrtSessionConfig *session_config,
-                                        LrcCtcInferenceResult *result);
-static void lrc_ctc_onnx_inference_backend(LrcCtcOnnxInference *onnx,
-                                           LrcCtcInferenceBackend *backend);
+static void lrc_ctc_onnx_inference_destroy(LrcCtcOnnxInference *);
+static bool lrc_ctc_onnx_inference_load(LrcCtcOnnxInference *, char *,
+                                        OrtSessionConfig *,
+                                        LrcCtcInferenceResult *);
+static void lrc_ctc_onnx_inference_backend(LrcCtcOnnxInference *,
+                                           LrcCtcInferenceBackend *);
 
 #endif /* CTC_INFERENCE_H */

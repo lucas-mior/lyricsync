@@ -172,60 +172,53 @@ typedef struct LrcCtcLineTimestamps {
     int32 blank_line_count;
 } LrcCtcLineTimestamps;
 
-static void lrc_ctc_align_result_init(LrcCtcAlignResult *result);
-static void lrc_ctc_trellis_destroy(LrcCtcTrellis *trellis);
-static void lrc_ctc_path_destroy(LrcCtcPath *path);
-static void lrc_ctc_path_segments_destroy(LrcCtcPathSegments *segments);
+static void lrc_ctc_align_result_init(LrcCtcAlignResult *);
+static void lrc_ctc_trellis_destroy(LrcCtcTrellis *);
+static void lrc_ctc_path_destroy(LrcCtcPath *);
+static void lrc_ctc_path_segments_destroy(LrcCtcPathSegments *);
 static void lrc_ctc_aligned_token_intervals_destroy(
-    LrcCtcAlignedTokenIntervals *intervals);
+    LrcCtcAlignedTokenIntervals *);
 static bool lrc_ctc_pad_token_intervals_with_blanks(
-    LrcCtcPathSegments *segments, float frame_duration_seconds,
-    LrcCtcAlignedTokenIntervals *intervals, LrcCtcAlignResult *result);
-static void lrc_ctc_token_spans_destroy(LrcCtcTokenSpans *spans);
-static void lrc_ctc_word_spans_destroy(LrcCtcWordSpans *spans);
-static void lrc_ctc_line_timestamps_destroy(LrcCtcLineTimestamps *timestamps);
-static float *lrc_ctc_trellis_cell(
-    LrcCtcTrellis *trellis,
-    int32 frame_index,
-    int32 state_index
-);
-static void lrc_ctc_align_plan_init(LrcCtcAlignPlan *plan,
-                                    int32 *target_token_ids,
-                                    bool *target_segment_starts,
+    LrcCtcPathSegments *, float, LrcCtcAlignedTokenIntervals *,
+    LrcCtcAlignResult *);
+static void lrc_ctc_token_spans_destroy(LrcCtcTokenSpans *);
+static void lrc_ctc_word_spans_destroy(LrcCtcWordSpans *);
+static void lrc_ctc_line_timestamps_destroy(LrcCtcLineTimestamps *);
+static float *lrc_ctc_trellis_cell(LrcCtcTrellis *,
+                                   int32 frame_index, int32 state_index);
+static void lrc_ctc_align_plan_init(LrcCtcAlignPlan *, int32 *, bool *,
                                     int32 target_token_count,
                                     int32 blank_token_id,
-                                    enum LrcCtcAlignStarMode star_mode,
+                                    enum LrcCtcAlignStarMode,
                                     int32 star_token_id);
-static bool lrc_ctc_trellis_score_forward_with_plan(LrcCtcTrellis *trellis,
-                                                    LrcCtcEmissions *emissions,
-                                                    LrcCtcAlignPlan *plan,
-                                                    LrcCtcAlignResult *result);
-static bool lrc_ctc_trellis_backtrack_with_plan(LrcCtcTrellis *trellis,
-                                                LrcCtcEmissions *emissions,
-                                                LrcCtcAlignPlan *plan,
-                                                LrcCtcPath *path,
-                                                LrcCtcAlignResult *result);
-static bool lrc_ctc_path_to_segments(LrcCtcPath *path,
-                                     LrcCtcEmissions *emissions,
-                                     float frame_duration_seconds,
-                                     LrcCtcPathSegments *segments,
-                                     LrcCtcAlignResult *result);
-static bool lrc_ctc_path_to_token_spans(LrcCtcPath *path,
-                                        LrcCtcEmissions *emissions,
-                                        float frame_duration_seconds,
-                                        LrcCtcTokenSpans *spans,
-                                        LrcCtcAlignResult *result);
-static bool lrc_ctc_path_to_padded_spans_with_plan(
-    LrcCtcPath *path, LrcCtcEmissions *emissions, LrcCtcAlignPlan *plan,
-    float frame_duration_seconds, LrcCtcTokenSpans *spans,
-    LrcCtcAlignResult *result);
-static bool lrc_ctc_token_spans_to_word_spans(LrcCtcTokenSpans *token_spans,
-                                              LrcCtcTokenizedText *tokens,
-                                              LrcLyricsNormalized *normalized,
-                                              LrcCtcWordSpans *word_spans,
-                                              LrcCtcAlignResult *result);
-static bool lrc_ctc_word_spans_to_line_timestamps(
-    LrcCtcWordSpans *word_spans, LrcLyricsNormalized *normalized,
-    LrcCtcLineTimestamps *line_timestamps, LrcCtcAlignResult *result);
+static bool lrc_ctc_trellis_score_forward_with_plan(LrcCtcTrellis *,
+                                                    LrcCtcEmissions *,
+                                                    LrcCtcAlignPlan *,
+                                                    LrcCtcAlignResult *);
+static bool lrc_ctc_trellis_backtrack_with_plan(LrcCtcTrellis *,
+                                                LrcCtcEmissions *,
+                                                LrcCtcAlignPlan *,
+                                                LrcCtcPath *,
+                                                LrcCtcAlignResult *);
+static bool lrc_ctc_path_to_segments(LrcCtcPath *, LrcCtcEmissions *, float,
+                                     LrcCtcPathSegments *,
+                                     LrcCtcAlignResult *);
+static bool lrc_ctc_path_to_token_spans(LrcCtcPath *, LrcCtcEmissions *,
+                                        float, LrcCtcTokenSpans *,
+                                        LrcCtcAlignResult *);
+static bool lrc_ctc_path_to_padded_spans_with_plan(LrcCtcPath *,
+                                                   LrcCtcEmissions *,
+                                                   LrcCtcAlignPlan *, float,
+                                                   LrcCtcTokenSpans *,
+                                                   LrcCtcAlignResult *);
+static bool lrc_ctc_token_spans_to_word_spans(LrcCtcTokenSpans *,
+                                              LrcCtcTokenizedText *,
+                                              LrcLyricsNormalized *,
+                                              LrcCtcWordSpans *,
+                                              LrcCtcAlignResult *);
+static bool lrc_ctc_word_spans_to_line_timestamps(LrcCtcWordSpans *,
+                                                  LrcLyricsNormalized *,
+                                                  LrcCtcLineTimestamps *,
+                                                  LrcCtcAlignResult *);
 
 #endif /* CTC_ALIGN_H */

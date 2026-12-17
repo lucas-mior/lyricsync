@@ -963,8 +963,7 @@ lrc_ctc_debug_dump_write_target_tokens(LrcCtcDebugDumpWriter *writer,
         lrc_ctc_debug_dump_printf(writer, "%d\t%d\t", i, text_token->token_id);
         if (token) {
             lrc_ctc_debug_dump_write_escaped_text(writer,
-                                                  token->text,
-                                                  token->text_len);
+                                                  token->text, token->text_len);
         } else {
             lrc_ctc_debug_dump_write_escaped_text(writer, SL("<invalid>"));
         }
@@ -1095,8 +1094,7 @@ lrc_ctc_debug_dump_write_segment_token_text(LrcCtcDebugDumpWriter *writer,
     token = lrc_pipeline_debug_dump_token(tokenizer, segment->token_id);
     if (token) {
         lrc_ctc_debug_dump_write_escaped_text(writer,
-                                              token->text,
-                                              token->text_len);
+                                              token->text, token->text_len);
     } else {
         lrc_ctc_debug_dump_write_escaped_text(writer, SL("<invalid>"));
     }

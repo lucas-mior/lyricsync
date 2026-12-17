@@ -56,18 +56,18 @@ typedef struct LrcCtcTokenizer {
     int32 unknown_id;
 } LrcCtcTokenizer;
 
-static void lrc_ctc_tokenize_result_init(LrcCtcTokenizeResult *result);
-static void lrc_ctc_tokenized_text_destroy(LrcCtcTokenizedText *text);
-static bool lrc_ctc_tokenizer_tokenize_normalized(
-    LrcCtcTokenizer *tokenizer, LrcLyricsNormalized *normalized,
-    LrcCtcTokenizedText *tokens, LrcCtcTokenizeResult *result);
-static void lrc_ctc_tokenizer_init(LrcCtcTokenizer *tokenizer);
-static void lrc_ctc_tokenizer_destroy(LrcCtcTokenizer *tokenizer);
-static void lrc_ctc_tokenizer_result_init(LrcCtcTokenizerResult *result);
-static bool lrc_ctc_tokenizer_load_file(LrcCtcTokenizer *tokenizer, char *path,
-                                        LrcCtcTokenizerResult *result);
-static bool lrc_ctc_tokenizer_token_id(LrcCtcTokenizer *tokenizer,
-                                       char *token, int32 token_len,
-                                       int32 *id);
+static void lrc_ctc_tokenize_result_init(LrcCtcTokenizeResult *);
+static void lrc_ctc_tokenized_text_destroy(LrcCtcTokenizedText *);
+static bool lrc_ctc_tokenizer_tokenize_normalized(LrcCtcTokenizer *,
+                                                  LrcLyricsNormalized *,
+                                                  LrcCtcTokenizedText *,
+                                                  LrcCtcTokenizeResult *);
+static void lrc_ctc_tokenizer_init(LrcCtcTokenizer *);
+static void lrc_ctc_tokenizer_destroy(LrcCtcTokenizer *);
+static void lrc_ctc_tokenizer_result_init(LrcCtcTokenizerResult *);
+static bool lrc_ctc_tokenizer_load_file(LrcCtcTokenizer *, char *,
+                                        LrcCtcTokenizerResult *);
+static bool lrc_ctc_tokenizer_token_id(LrcCtcTokenizer *, char *, int32,
+                                       int32 *);
 
 #endif /* CTC_TOKENIZER_H */

@@ -29,9 +29,9 @@ typedef struct LrcVocalsExtractResult {
     LrcPathResultHeader path_header;
 } LrcVocalsExtractResult;
 
-static void lrc_vocals_extract_request_init(LrcVocalsExtractRequest *request);
-static void lrc_vocals_extract_result_init(LrcVocalsExtractResult *result);
-static bool lrc_extract_vocals(LrcVocalsExtractRequest *request,
-                               LrcVocalsExtractResult *result);
+static void lrc_vocals_extract_request_init(LrcVocalsExtractRequest *);
+static void lrc_vocals_extract_result_init(LrcVocalsExtractResult *);
+static bool lrc_extract_vocals(LrcVocalsExtractRequest *,
+                               LrcVocalsExtractResult *);
 
 #endif /* VOCALS_H */
