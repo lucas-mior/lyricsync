@@ -203,6 +203,7 @@ ctc_unicode_norm_utf8_from_utf16(UChar *utf16, int32 utf16_len,
                                                     &utf8_len)) {
         return false;
     }
+
     str_clear(&result->text);
     if (!ctc_unicode_norm_reserve(result, utf8_len)) {
         return false;

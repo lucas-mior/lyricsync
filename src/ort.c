@@ -572,20 +572,24 @@ ort_model_get_io_info(OrtContext *context, OrtModel *model) {
     if (!ort_check(context, status, "getting ONNX model input count")) {
         return false;
     }
+
     if ((count < 1) || (count > INT32_MAX)) {
         error2("unsupported ONNX input count: %lld\n", (int64)count);
         return false;
     }
+
     model->input_count = (int32)count;
 
     status = api->SessionGetOutputCount((OrtSession *)model->session, &count);
     if (!ort_check(context, status, "getting ONNX model output count")) {
         return false;
     }
+
     if ((count < 1) || (count > INT32_MAX)) {
         error2("unsupported ONNX output count: %lld\n", (int64)count);
         return false;
     }
+
     model->output_count = (int32)count;
 
     status = api->SessionGetInputName((OrtSession *)model->session, 0,
@@ -663,6 +667,7 @@ ort_tensor_shape_element_count(int64 *shape, int32 shape_len,
     if (element_count == NULL) {
         return false;
     }
+
     *element_count = 0;
     if ((shape == NULL) || (shape_len <= 0)
         || (shape_len > ORT_TENSOR_MAX_RANK)) {

@@ -218,6 +218,7 @@ mdx_pack_input(MdxConfig *config, StftPlan *stft_plan, float *left,
     if ((int64)complex_count > INT64_MAX/(int64)stft_frames) {
         return false;
     }
+
     full_len = (int64)complex_count*(int64)stft_frames;
     if (full_len > INT64_MAX/SIZEOF(*left_real)) {
         return false;
@@ -344,6 +345,7 @@ mdx_unpack_output(MdxConfig *config, StftPlan *stft_plan,
     if ((int64)complex_count > INT64_MAX/(int64)stft_frames) {
         return false;
     }
+
     full_len = (int64)complex_count*(int64)stft_frames;
     if (full_len > INT64_MAX/SIZEOF(*left_real)) {
         return false;
@@ -471,10 +473,12 @@ mdx_process_song_with_progress(MdxConfig *config, StftPlan *stft_plan,
         audio_buffer_destroy(output);
         return false;
     }
+
     if (tensor_len > INT64_MAX/SIZEOF(*input_data)) {
         audio_buffer_destroy(output);
         return false;
     }
+
     input_data = malloc2(tensor_len*SIZEOF(*input_data));
     window_left = malloc2(config->chunk_size*SIZEOF(*window_left));
     window_right = malloc2(config->chunk_size*SIZEOF(*window_right));
@@ -656,6 +660,7 @@ mdx_model_inspect(MdxModelInfo *info, MdxConfig *config, OrtModel *model) {
         error2("MDX model inspection arguments are invalid\n");
         return false;
     }
+
     ort_model_io_info_init_empty(&input_info);
     ort_model_io_info_init_empty(&output_info);
     if (!ort_model_input_info(model, &input_info)

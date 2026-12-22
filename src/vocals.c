@@ -208,6 +208,7 @@ vocals_prepare_runtime(VocalsExtractionConfig *config, char *input_path,
                                   "could not initialize ONNX Runtime", NULL);
         return false;
     }
+
     config->ort_session_config.print_info = config->print_info;
     ort_context_session_config_set(ort_context, &config->ort_session_config);
 

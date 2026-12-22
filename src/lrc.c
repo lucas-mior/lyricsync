@@ -351,24 +351,29 @@ lrc_parse_timestamp(char *text, int32 text_len, int32 *timestamp_hundredths,
     if (!lrc_parse_two_digits(text, i, text_len, &seconds)) {
         return false;
     }
+
     if (seconds >= 60) {
         return false;
     }
+
     i += 2;
 
     if ((i >= text_len) || (text[i] != '.')) {
         return false;
     }
+
     i += 1;
 
     if (!lrc_parse_two_digits(text, i, text_len, &hundredths)) {
         return false;
     }
+
     i += 2;
 
     if ((i >= text_len) || (text[i] != ']')) {
         return false;
     }
+
     i += 1;
 
     if (minutes > (INT32_MAX/100 - seconds)/60) {
@@ -553,6 +558,7 @@ lrc_parse_text(LrcParsedFile *parsed, char *text, int32 text_len,
                 lrc_parsed_file_destroy(parsed);
                 return false;
             }
+
             line_index += 1;
             line_start = i + 1;
         }

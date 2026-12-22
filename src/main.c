@@ -486,9 +486,11 @@ main_infer_vocals_format(LrcPipelineConfig *config, char *path) {
     if ((extension == NULL) || (extension[0] == '\0')) {
         return;
     }
+
     if (last_slash && (extension <= last_slash + 1)) {
         return;
     }
+
     format_info = lrc_audio_format_info_from_extension(extension);
     if (format_info) {
         config->vocals_container_format = format_info->name;
@@ -573,18 +575,21 @@ main_apply_value_option(MainOptions *options, MainValueOption *option,
         if (!main_parse_int32(value, option->name, &parsed)) {
             return false;
         }
+
         *(int32 *)field = parsed;
         return true;
     case MAIN_VALUE_POSITIVE_INT32:
         if (!main_parse_positive_int32(value, option->name, &parsed)) {
             return false;
         }
+
         *(int32 *)field = parsed;
         return true;
     case MAIN_VALUE_FLOAT:
         if (!main_parse_float(value, option->name, &parsed_float)) {
             return false;
         }
+
         *(float *)field = parsed_float;
         return true;
     case MAIN_VALUE_ONNX_PROVIDER:
@@ -593,6 +598,7 @@ main_apply_value_option(MainOptions *options, MainValueOption *option,
                    option->name, ORT_EXECUTION_PROVIDER_NAMES);
             return false;
         }
+
         options->onnx_provider_set = true;
         *(enum OrtExecutionProvider *)field = provider;
         return true;
@@ -600,6 +606,7 @@ main_apply_value_option(MainOptions *options, MainValueOption *option,
         if (!main_parse_int32(value, option->name, &parsed)) {
             return false;
         }
+
         options->onnx_device_set = true;
         *(int32 *)field = parsed;
         return true;
@@ -613,6 +620,7 @@ main_apply_value_option(MainOptions *options, MainValueOption *option,
                                    &parsed)) {
             return false;
         }
+
         *(enum MdxModelOutput *)field = (enum MdxModelOutput)parsed;
         return true;
     case MAIN_VALUE_CLIP_MODE:
@@ -623,6 +631,7 @@ main_apply_value_option(MainOptions *options, MainValueOption *option,
                                    &parsed)) {
             return false;
         }
+
         *(enum MdxClipMode *)field = (enum MdxClipMode)parsed;
         return true;
     case MAIN_VALUE_SPLIT_SIZE:
@@ -644,6 +653,7 @@ main_apply_value_option(MainOptions *options, MainValueOption *option,
                                    &parsed)) {
             return false;
         }
+
         *(enum LrcCtcEmissionValuesKind *)field =
             (enum LrcCtcEmissionValuesKind)parsed;
         return true;
@@ -651,6 +661,7 @@ main_apply_value_option(MainOptions *options, MainValueOption *option,
         error2("internal error: unsupported value option action\n");
         return false;
     }
+
 }
 
 static bool
@@ -755,11 +766,13 @@ main_apply_onnx_provider_env(LrcPipelineConfig *config) {
     if ((env == NULL) || (env[0] == '\0')) {
         return;
     }
+
     if (!ort_execution_provider_parse(env, &provider)) {
         error2("warning: LRC_ONNX_PROVIDER must be %s\n",
                ORT_EXECUTION_PROVIDER_NAMES);
         return;
     }
+
     if (config->ort_session_config.execution_provider
         == ORT_EXECUTION_PROVIDER_AUTO) {
         config->ort_session_config.execution_provider = provider;
@@ -777,10 +790,12 @@ main_apply_onnx_device_env(LrcPipelineConfig *config) {
     if ((env == NULL) || (env[0] == '\0')) {
         return;
     }
+
     if (!main_parse_int32(env, "LRC_ONNX_DEVICE", &device_id)) {
         error2("warning: ignoring invalid LRC_ONNX_DEVICE\n");
         return;
     }
+
     if (config->ort_session_config.device_id == 0) {
         config->ort_session_config.device_id = device_id;
     }
@@ -1072,6 +1087,7 @@ main_parse_args(MainOptions *options, int32 argc, char **argv) {
             main_mark_usage_error(options);
             return false;
         }
+
         parsed = main_parse_flag_option(options, argv[i]);
         if (parsed > 0) {
             continue;

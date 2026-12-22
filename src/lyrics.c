@@ -189,11 +189,13 @@ lrc_lyrics_load_file(LrcLyrics *lyrics, char *path,
                                    "could not read lyrics file", path, -1);
         return false;
     }
+
     if (!lrc_lyrics_normalize_text(lyrics, file_text, file_len, result, path)) {
         free2(file_text, ((int64)file_len + 1)*SIZEOF(*file_text));
         lrc_lyrics_destroy(lyrics);
         return false;
     }
+
     free2(file_text, ((int64)file_len + 1)*SIZEOF(*file_text));
 
     if (!lrc_lyrics_split_lines(lyrics)) {

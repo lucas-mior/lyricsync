@@ -2233,3 +2233,35 @@ code. Some good, allowed abbreviations are:
         work();
     }
 ```
+
+## Space after early returns
+After an early return if statement, if not followed by another one, add an empty
+line:
+```c
+// bad
+static void
+function(void *arg, int32 *value) {
+    if (arg == NULL) {
+        return;
+    }
+    if (value == NULL) {
+        return;
+    }
+    do_stuff(arg);
+    return;
+}
+
+// good
+static void
+function(void *arg, int32 *value) {
+    if (arg == NULL) {
+        return;
+    }
+    if (value == NULL) {
+        return;
+    }
+
+    do_stuff(arg);
+    return;
+}
+```

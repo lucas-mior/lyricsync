@@ -47,6 +47,7 @@ stft_plan_init(StftPlan *plan, int32 n_fft, int32 hop) {
         stft_plan_destroy(plan);
         return false;
     }
+
     for (int32 i = 0; i < n_fft; i += 1) {
         double phase = 2.0*STFT_PI*(double)i/(double)n_fft;
 
@@ -85,12 +86,14 @@ stft_forward_channel(StftPlan *plan, float *input, int64 input_len,
         || (output_imag == NULL)) {
         return false;
     }
+
     n_fft = plan->n_fft;
     hop = plan->hop;
     complex_count = plan->complex_count;
     if ((n_fft <= 0) || (hop <= 0) || (complex_count <= 0)) {
         return false;
     }
+
     if ((input_len < 0)
         || (frame_count <= 0)
         || (frame_count != stft_frame_count(plan, input_len))) {

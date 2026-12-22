@@ -1715,6 +1715,7 @@ lrc_pipeline_audio_find_silence_start(float *samples, int64 sample_count,
     if (search_end_seconds < 0.0f) {
         return false;
     }
+
     if ((double)search_end_seconds > duration_seconds) {
         search_end_seconds = (float)duration_seconds;
     }
@@ -1976,6 +1977,7 @@ lrc_pipeline_output_lines_from_timestamps(LrcLyrics *lyrics,
                                                           result)) {
                 return false;
             }
+
             out_index += 1;
             if (!lrc_pipeline_timestamp_needs_clear_line(timestamps, i)) {
                 break;
@@ -1987,12 +1989,14 @@ lrc_pipeline_output_lines_from_timestamps(LrcLyrics *lyrics,
                                     NULL);
                 return false;
             }
+
             if (!lrc_pipeline_output_line_set_timestamped(lines + out_index, "",
                                                           0,
                                                           end_seconds,
                                                           result)) {
                 return false;
             }
+
             out_index += 1;
             break;
         case LRC_CTC_LINE_TIMESTAMP_KIND_BLANK:
@@ -2126,6 +2130,7 @@ lrc_pipeline_generate_lrc(LrcPipeline *pipeline,
                             "pipeline is missing", NULL);
         return false;
     }
+
     preprocess_options = &pipeline->config.lyrics_preprocess_options;
     if (path_missing(pipeline->config.lyrics_text_path)) {
         pipeline_result_set(result,
@@ -3067,6 +3072,7 @@ pipeline_test_file_contains(char *path, char *needle, int32 needle_len) {
     if ((text_len = read_entire_file(path, &text)) < 0) {
         return false;
     }
+
     found = false;
     if (memmem64(text, text_len, needle, needle_len)) {
         found = true;
@@ -4022,7 +4028,6 @@ pipeline_test_line_timestamp_end_writes_clear_line(void) {
 
 static void
 pipeline_test_ctc_debug_dump_escape(void) {
-
     LrcCtcDebugDumpWriter writer;
     char temp_dir[PATH_MAX];
     char dump_path[PATH_MAX];
