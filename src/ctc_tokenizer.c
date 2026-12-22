@@ -217,11 +217,13 @@ lrc_ctc_tokenizer_map_normalized_range(LrcLyricsNormalized *normalized,
     if (token_len <= 0) {
         return false;
     }
+
     last = offset + token_len - 1;
     if (use_target_text) {
         if ((offset < 0) || (last >= normalized->target_byte_count)) {
             return false;
         }
+
         *normalized_start = normalized->target_bytes[offset].normalized_start;
         *normalized_end = normalized->target_bytes[last].normalized_end;
         *line_index = normalized->target_bytes[offset].line_index;
@@ -355,6 +357,7 @@ lrc_ctc_tokenizer_tokenize_normalized(LrcCtcTokenizer *tokenizer,
                 lrc_ctc_tokenized_text_destroy(tokens);
                 return false;
             }
+
             segment_index = ctc_tokenizer_segment_index(normalized,
                                                         normalized_start,
                                                         normalized_end);
@@ -376,6 +379,7 @@ lrc_ctc_tokenizer_tokenize_normalized(LrcCtcTokenizer *tokenizer,
                 lrc_ctc_tokenized_text_destroy(tokens);
                 return false;
             }
+
             i += token_len;
             continue;
         }
@@ -404,6 +408,7 @@ lrc_ctc_tokenizer_tokenize_normalized(LrcCtcTokenizer *tokenizer,
                 lrc_ctc_tokenized_text_destroy(tokens);
                 return false;
             }
+
             segment_index = ctc_tokenizer_segment_index(normalized,
                                                         normalized_start,
                                                         normalized_end);
@@ -425,6 +430,7 @@ lrc_ctc_tokenizer_tokenize_normalized(LrcCtcTokenizer *tokenizer,
                 lrc_ctc_tokenized_text_destroy(tokens);
                 return false;
             }
+
             i += token_len;
             continue;
         }

@@ -334,18 +334,21 @@ lrc_parse_timestamp(char *text, int32 text_len, int32 *timestamp_hundredths,
     if ((i >= text_len) || !lrc_is_digit(text[i])) {
         return false;
     }
+
     while ((i < text_len) && lrc_is_digit(text[i])) {
         int32 digit = text[i] - '0';
 
         if (minutes > (INT32_MAX - digit)/10) {
             return false;
         }
+
         minutes = minutes*10 + digit;
         i += 1;
     }
     if ((i >= text_len) || (text[i] != ':')) {
         return false;
     }
+
     i += 1;
 
     if (!lrc_parse_two_digits(text, i, text_len, &seconds)) {
@@ -617,6 +620,7 @@ lrc_output_line_validate(LrcOutputLine *line, int32 line_index,
                                  line_index);
             return false;
         }
+
         break;
     case LRC_OUTPUT_LINE_KIND_BLANK:
         break;

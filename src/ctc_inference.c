@@ -402,6 +402,7 @@ lrc_ctc_emissions_copy_rank3_trimmed(LrcCtcEmissions *emissions,
                                        result)) {
         return false;
     }
+
     (void)raw_emission_count;
     if (value_count != raw_value_count) {
         lrc_ctc_inference_result_set(result,
@@ -460,6 +461,7 @@ lrc_ctc_emissions_copy_rank3_trimmed(LrcCtcEmissions *emissions,
             emissions->values = NULL;
             return false;
         }
+
         raw_value_offset = i*raw_chunk_emission_count*vocabulary_size;
         for (int64 j = 0; j < chunk_kept_count; j += 1) {
             int64 source_offset;
@@ -505,6 +507,7 @@ lrc_ctc_emissions_copy_rank3_trimmed(LrcCtcEmissions *emissions,
         lrc_ctc_emissions_destroy(emissions);
         return false;
     }
+
     lrc_progress_finish(&progress);
 
     return true;
@@ -910,6 +913,7 @@ lrc_ctc_onnx_model_input_info(LrcCtcOnnxInference *onnx,
     if ((onnx == NULL) || (info == NULL)) {
         return false;
     }
+
     memset64(info, 0, SIZEOF(*info));
     if (!ort_model_input_info(&onnx->model, &ort_info)) {
         return false;
@@ -976,6 +980,7 @@ lrc_ctc_onnx_chunk_output_shape(OrtTensor *output, int64 chunk_index,
                                      chunk_index);
         return false;
     }
+
     *chunk_emission_count = 0;
     *vocabulary_size = 0;
     *chunk_value_count = 0;
@@ -1057,6 +1062,7 @@ lrc_ctc_onnx_inference_load(LrcCtcOnnxInference *onnx, char *model_path,
                                      -1);
         return false;
     }
+
     ort_context_session_config_set(&onnx->context, session_config);
 
     if (!ort_model_load(&onnx->context, &onnx->model, model_path)) {
@@ -1110,6 +1116,7 @@ lrc_ctc_onnx_chunked_prepare_values(LrcCtcModelInput *input,
                                      -1);
         return false;
     }
+
     *values = NULL;
     *value_count = 0;
 
@@ -1565,6 +1572,7 @@ ctc_inference_stderr_capture_begin(CtcInferenceStderrCapture *capture) {
         capture->fd = -1;
         return false;
     }
+
     xdup2(capture->fd, STDERR_FILENO);
 
     return true;

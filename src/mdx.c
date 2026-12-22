@@ -162,6 +162,7 @@ mdx_input_tensor_len(MdxConfig *config) {
     if (dim_f > INT64_MAX/dim_t) {
         return -1;
     }
+
     freq_time = dim_f*dim_t;
     if (dim_c > INT64_MAX/freq_time) {
         return -1;

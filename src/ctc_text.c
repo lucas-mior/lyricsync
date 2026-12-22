@@ -76,6 +76,7 @@ lrc_lyrics_normalized_append_segment(LrcLyricsNormalized *normalized,
     if (normalized_end < normalized_start) {
         return true;
     }
+
     if (target_start < 0) {
         target_start = normalized_start;
     }
@@ -373,6 +374,7 @@ ctc_text_append_normalized_target(
         if (step <= 0) {
             return false;
         }
+
         if (normalized->target_text_len > target_start) {
             if (!lrc_lyrics_normalized_append_target_space(normalized,
                                                            line_index,
@@ -1006,6 +1008,7 @@ ctc_text_reference_remove_parentheses_rune(CtcTextUtf8Transform *transform,
             if (step <= 0) {
                 return false;
             }
+
             if (ctc_text_is_reference_digit(inner_rune)) {
                 found_digit = true;
             }
@@ -1019,6 +1022,7 @@ ctc_text_reference_remove_parentheses_rune(CtcTextUtf8Transform *transform,
             if (!ctc_text_reference_output_append_space(transform->result)) {
                 return false;
             }
+
             *next_index = close;
             *next_previous_rune = 0;
             return true;
@@ -1514,6 +1518,7 @@ lrc_lyrics_normalize_line(LrcLyrics *lyrics, LrcLyricsNormalized *normalized,
                                                        i + step)) {
                     return false;
                 }
+
                 ctc_text_segment_build_text(&segment,
                                             segment.normalized_start,
                                             normalized->text_len);
@@ -1557,6 +1562,7 @@ lrc_lyrics_normalize_line(LrcLyrics *lyrics, LrcLyricsNormalized *normalized,
                                                     i + step)) {
                 return false;
             }
+
             ctc_text_segment_build_text(&segment,
                                         segment.normalized_start,
                                         normalized->text_len);
@@ -1691,6 +1697,7 @@ lrc_lyrics_next_word_end(LrcLyrics *lyrics, int32 start, int32 end) {
         if (step <= 0) {
             return -1;
         }
+
         if (rune < 0x80) {
             char c = lyrics->text[i];
 
@@ -1751,6 +1758,7 @@ lrc_lyrics_normalize_line_word(LrcLyrics *lyrics,
         if (step <= 0) {
             return false;
         }
+
         if ((rune < 0x80) && lrc_lyrics_ascii_space(lyrics->text[i])) {
             i += step;
             continue;
@@ -1942,6 +1950,7 @@ lrc_lyrics_normalized_line_range(LrcLyricsNormalized *normalized,
     if (line->kind != LRC_LYRICS_NORMALIZED_LINE_KIND_ALIGNABLE) {
         return false;
     }
+
     if (start) {
         *start = line->normalized_start;
     }
@@ -2570,6 +2579,7 @@ ctc_text_reference_load_word_fixture(char *fixture_name,
     if (!found_fixture) {
         return false;
     }
+
     ASSERT_GT(fixture->input_len, 0);
     ASSERT_GT(fixture->text_split_count, 0);
     ASSERT_EQ(fixture->normalized_count, fixture->text_split_count);

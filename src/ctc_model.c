@@ -69,6 +69,7 @@ lrc_ctc_model_seconds_to_samples(int32 seconds, int32 sample_rate,
     if (samples == NULL) {
         return false;
     }
+
     *samples = 0;
     if (seconds < 0) {
         return false;
@@ -179,6 +180,7 @@ lrc_ctc_model_ceil_to_multiple(int64 value, int64 multiple, int64 *result) {
     if (result == NULL) {
         return false;
     }
+
     *result = 0;
     if ((value <= 0) || (multiple <= 0)) {
         return false;
@@ -205,6 +207,7 @@ lrc_ctc_model_samples_to_emission_frames_floor(int64 sample_count,
     if (frame_count == NULL) {
         return false;
     }
+
     *frame_count = 0;
     if ((sample_count < 0) || (inputs_to_logits_ratio <= 0)) {
         return false;
@@ -224,6 +227,7 @@ lrc_ctc_model_samples_to_emission_frames(int64 sample_count,
     if (frame_count == NULL) {
         return false;
     }
+
     *frame_count = 0;
     if ((sample_count < 0) || (inputs_to_logits_ratio <= 0)) {
         return false;
@@ -271,6 +275,7 @@ lrc_ctc_model_input_shape_chunked(LrcCtcAudio *audio, int64 window_samples,
     if (context_samples > INT64_MAX/2) {
         return false;
     }
+
     context_total = 2*context_samples;
     if (window_samples > INT64_MAX - context_total) {
         return false;
@@ -386,6 +391,7 @@ lrc_ctc_model_input_prepare_emission_counts(LrcCtcModelInput *input) {
             != 0) {
             return false;
         }
+
         input->raw_chunk_emission_count = input->row_sample_count
                                           /input->inputs_to_logits_ratio;
         if (input->row_count > INT64_MAX/input->window_frame_count) {
@@ -499,6 +505,7 @@ lrc_ctc_model_input_prepare_chunk_metadata(LrcCtcModelInput *input) {
                                       - chunk->trim_right_emissions) {
             return false;
         }
+
         expected_valid_start += chunk->valid_output_frame_count;
         total_kept_emissions += chunk->kept_emission_count;
     }
