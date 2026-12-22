@@ -152,7 +152,7 @@ lrc_lyrics_split_lines(LrcLyrics *lyrics) {
         }
     }
 
-    if ((line_start < lyrics->text_len) || (lyrics->text_len == 0)) {
+    if ((line_start < lyrics->text_len) || (lyrics->text_len <= 0)) {
         if (!lrc_lyrics_append_line(lyrics, line_start, lyrics->text_len)) {
             return false;
         }

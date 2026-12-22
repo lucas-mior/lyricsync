@@ -567,7 +567,7 @@ lrc_parse_text(LrcParsedFile *parsed, char *text, int32 text_len,
         }
     }
 
-    if ((line_start < parsed->text_len) || (parsed->text_len == 0)) {
+    if ((line_start < parsed->text_len) || (parsed->text_len <= 0)) {
         if (!lrc_parse_line(parsed,
                             line_index,
                             line_start,

@@ -206,7 +206,7 @@ ctc_text_mapped_writer_append_bytes(CtcTextMappedWriter *writer,
     if (bytes_len < 0) {
         return false;
     }
-    if (bytes_len == 0) {
+    if (bytes_len <= 0) {
         return true;
     }
     if (bytes == NULL) {
@@ -745,7 +745,7 @@ ctc_text_reference_output_append_bytes(CtcUnicodeNormResult *result,
     if (text_len < 0) {
         return false;
     }
-    if (text_len == 0) {
+    if (text_len <= 0) {
         return true;
     }
     if (text == NULL) {
