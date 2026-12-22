@@ -4566,8 +4566,7 @@ ctc_align_output_lines_from_timestamps(LrcLyrics *lyrics,
     if ((lyrics == NULL) || (timestamps == NULL) || (lines == NULL)) {
         return false;
     }
-    if ((timestamps->line_count < 0)
-        || (timestamps->line_count > INT32_MAX)) {
+    if (!BETWEEN(timestamps->line_count, 0, INT32_MAX)) {
         return false;
     }
 

@@ -64,8 +64,8 @@ lrc_ctc_emissions_shape_valid(int64 *shape, int32 shape_len, int64 *row_count,
     int64 vocab;
     int64 count;
 
-    if ((shape == NULL) || (shape_len < 2)
-        || (shape_len > LRC_CTC_EMISSIONS_MAX_RANK)) {
+    if ((shape == NULL)
+        || !BETWEEN(shape_len, 2, LRC_CTC_EMISSIONS_MAX_RANK)) {
         lrc_ctc_inference_result_set(result,
                                      LS_ERROR_CTC_INFERENCE_INVALID_OUTPUT,
                                      "CTC emissions must have rank 2 or rank 3",
@@ -365,7 +365,7 @@ lrc_ctc_emissions_chunk_trim_range(LrcCtcModelInput *input,
         count = raw_chunk_emission_count;
     }
 
-    if ((offset < 0) || (count <= 0) || (offset > raw_chunk_emission_count)
+    if (!BETWEEN(offset, 0, raw_chunk_emission_count) || (count <= 0)
         || (count > raw_chunk_emission_count - offset)) {
         lrc_ctc_inference_result_set(result,
                                      LS_ERROR_CTC_INFERENCE_INVALID_OUTPUT,

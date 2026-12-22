@@ -404,7 +404,7 @@ ctc_audio_test_maxwell_vocals(void) {
         lrc_ctc_audio_destroy(&audio);
         fatal(ctc_audio_test_fail("Maxwell decoded channels"));
     }
-    if ((audio.sample_count < 340000) || (audio.sample_count > 343000)) {
+    if (!BETWEEN(audio.sample_count, 340000, 343000)) {
         lrc_ctc_audio_destroy(&audio);
         fatal(ctc_audio_test_fail("Maxwell decoded sample count"));
     }

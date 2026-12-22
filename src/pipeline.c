@@ -1155,8 +1155,8 @@ lrc_ctc_debug_dump_write_word_span_text(LrcCtcDebugDumpWriter *writer,
     if ((normalized == NULL) || (word == NULL)
         || (normalized->text == NULL)
         || (word->normalized_start < 0)
-        || (word->normalized_end < word->normalized_start)
-        || (word->normalized_end > normalized->text_len)) {
+        || !BETWEEN(word->normalized_end, word->normalized_start,
+                    normalized->text_len)) {
         lrc_ctc_debug_dump_write_escaped_text(writer, SL("<invalid>"));
         return;
     }
@@ -1882,8 +1882,8 @@ lrc_pipeline_line_timestamps_correct_ends_from_audio(
             continue;
         }
 
-        if ((silence_start_seconds >= current->end_seconds)
-            && (silence_start_seconds <= next->start_seconds)) {
+        if (BETWEEN(silence_start_seconds, current->end_seconds,
+                    next->start_seconds)) {
             current->end_seconds = silence_start_seconds;
         }
     }
@@ -2406,8 +2406,7 @@ lrc_pipeline_generate_lrc(LrcPipeline *pipeline,
     }
     if (ok) {
         output_line_cap = 2*line_timestamps.line_count;
-        if ((line_timestamps.line_count < 0)
-            || (line_timestamps.line_count > INT32_MAX/2)) {
+        if (!BETWEEN(line_timestamps.line_count, 0, INT32_MAX/2)) {
             pipeline_result_set(result,
                                 LS_ERROR_PIPELINE_GENERATE_TOO_LARGE,
                                 "LRC output line allocation is too large",

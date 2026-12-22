@@ -331,8 +331,8 @@ audio_write_file_format(AudioBuffer *audio, char *path, char *container_format,
     if (!audio_buffer_valid(audio)) {
         return false;
     }
-    if ((format_info = lrc_audio_format_info_from_name(container_format))
-        == NULL) {
+    if ((format_info =
+             lrc_audio_format_info_from_name(container_format)) == NULL) {
         return false;
     }
     if (!format_info->supports_streaming) {
@@ -580,8 +580,7 @@ audio_test_sine_options_valid(AudioTestSineOptions *options) {
         return false;
     }
     if (!isfinite((double)options->amplitude)
-        || (options->amplitude < 0.0f)
-        || (options->amplitude > 1.0f)) {
+        || !BETWEEN(options->amplitude, 0.0f, 1.0f)) {
         return false;
     }
 
@@ -1273,8 +1272,7 @@ audio_test_generated_wave_helpers(void) {
         test_remove_tree(temp_dir);
         fatal(audio_test_fail("generated mono duration"));
     }
-    if ((info.estimated_frame_count < 3000)
-        || (info.estimated_frame_count > 3400)) {
+    if (!BETWEEN(info.estimated_frame_count, 3000, 3400)) {
         test_remove_tree(temp_dir);
         fatal(audio_test_fail("generated mono estimated frames"));
     }
@@ -1328,8 +1326,8 @@ audio_test_generated_wave_helpers(void) {
         test_remove_tree(temp_dir);
         fatal(audio_test_fail("decoded generated stereo format"));
     }
-    if ((decoded.left[0] < -1.0f) || (decoded.left[0] > 1.0f)
-        || (decoded.right[100] < -1.0f) || (decoded.right[100] > 1.0f)) {
+    if (!BETWEEN(decoded.left[0], -1.0f, 1.0f)
+        || !BETWEEN(decoded.right[100], -1.0f, 1.0f)) {
         audio_buffer_destroy(&decoded);
         test_remove_tree(temp_dir);
         fatal(audio_test_fail("decoded generated stereo range"));

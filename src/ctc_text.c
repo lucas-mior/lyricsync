@@ -479,7 +479,7 @@ ctc_text_is_unicode_space(uint32 rune) {
     if (rune == ' ') {
         return true;
     }
-    if ((rune >= 0x0009) && (rune <= 0x000D)) {
+    if (BETWEEN(rune, 0x0009, 0x000D)) {
         return true;
     }
     if (rune == 0x0085) {
@@ -491,7 +491,7 @@ ctc_text_is_unicode_space(uint32 rune) {
     if (rune == 0x1680) {
         return true;
     }
-    if ((rune >= 0x2000) && (rune <= 0x200A)) {
+    if (BETWEEN(rune, 0x2000, 0x200A)) {
         return true;
     }
     if (rune == 0x2028) {
@@ -515,37 +515,37 @@ ctc_text_is_unicode_space(uint32 rune) {
 
 static bool
 ctc_text_is_reference_digit(uint32 rune) {
-    if ((rune >= '0') && (rune <= '9')) {
+    if (BETWEEN(rune, '0', '9')) {
         return true;
     }
-    if ((rune >= 0x09E6) && (rune <= 0x09EF)) {
+    if (BETWEEN(rune, 0x09E6, 0x09EF)) {
         return true;
     }
-    if ((rune >= 0x17E0) && (rune <= 0x17E9)) {
+    if (BETWEEN(rune, 0x17E0, 0x17E9)) {
         return true;
     }
-    if ((rune >= 0x0966) && (rune <= 0x096F)) {
+    if (BETWEEN(rune, 0x0966, 0x096F)) {
         return true;
     }
-    if ((rune >= 0x0B66) && (rune <= 0x0B6F)) {
+    if (BETWEEN(rune, 0x0B66, 0x0B6F)) {
         return true;
     }
-    if ((rune >= 0x06F0) && (rune <= 0x06F9)) {
+    if (BETWEEN(rune, 0x06F0, 0x06F9)) {
         return true;
     }
-    if ((rune >= 0xA900) && (rune <= 0xA909)) {
+    if (BETWEEN(rune, 0xA900, 0xA909)) {
         return true;
     }
-    if ((rune >= 0xFF10) && (rune <= 0xFF19)) {
+    if (BETWEEN(rune, 0xFF10, 0xFF19)) {
         return true;
     }
-    if ((rune >= 0x0D66) && (rune <= 0x0D6F)) {
+    if (BETWEEN(rune, 0x0D66, 0x0D6F)) {
         return true;
     }
-    if ((rune >= 0x1040) && (rune <= 0x1049)) {
+    if (BETWEEN(rune, 0x1040, 0x1049)) {
         return true;
     }
-    if ((rune >= 0x2170) && (rune <= 0x2179)) {
+    if (BETWEEN(rune, 0x2170, 0x2179)) {
         return true;
     }
     if (rune == 0x206F) {
@@ -575,10 +575,10 @@ ctc_text_is_reference_delete(uint32 rune) {
     if (rune == 0x202C) {
         return true;
     }
-    if ((rune >= 0x064B) && (rune <= 0x0652)) {
+    if (BETWEEN(rune, 0x064B, 0x0652)) {
         return true;
     }
-    if ((rune >= 0x0656) && (rune <= 0x0657)) {
+    if (BETWEEN(rune, 0x0656, 0x0657)) {
         return true;
     }
 
@@ -605,10 +605,10 @@ ctc_text_is_reference_quote_punc(uint32 rune) {
     if (rune == '"') {
         return true;
     }
-    if ((rune >= 0x201C) && (rune <= 0x201F)) {
+    if (BETWEEN(rune, 0x201C, 0x201F)) {
         return true;
     }
-    if ((rune >= 0x2039) && (rune <= 0x203A)) {
+    if (BETWEEN(rune, 0x2039, 0x203A)) {
         return true;
     }
     if (rune == 0x00AB) {
@@ -623,10 +623,10 @@ ctc_text_is_reference_quote_punc(uint32 rune) {
 
 static bool
 ctc_text_is_reference_chinese_punc(uint32 rune) {
-    if ((rune >= 0x3002) && (rune <= 0x300F)) {
+    if (BETWEEN(rune, 0x3002, 0x300F)) {
         return true;
     }
-    if ((rune >= 0x3008) && (rune <= 0x300B)) {
+    if (BETWEEN(rune, 0x3008, 0x300B)) {
         return true;
     }
     if (rune == 0x2027) {
@@ -638,19 +638,19 @@ ctc_text_is_reference_chinese_punc(uint32 rune) {
     if (rune == 0x2500) {
         return true;
     }
-    if ((rune >= 0xFF01) && (rune <= 0xFF0F)) {
+    if (BETWEEN(rune, 0xFF01, 0xFF0F)) {
         return true;
     }
-    if ((rune >= 0xFF1A) && (rune <= 0xFF1B)) {
+    if (BETWEEN(rune, 0xFF1A, 0xFF1B)) {
         return true;
     }
-    if ((rune >= 0xFF1F) && (rune <= 0xFF20)) {
+    if (BETWEEN(rune, 0xFF1F, 0xFF20)) {
         return true;
     }
-    if ((rune >= 0xFF3B) && (rune <= 0xFF3F)) {
+    if (BETWEEN(rune, 0xFF3B, 0xFF3F)) {
         return true;
     }
-    if ((rune >= 0xFF5B) && (rune <= 0xFF5E)) {
+    if (BETWEEN(rune, 0xFF5B, 0xFF5E)) {
         return true;
     }
     if (rune == 0xFE4F) {
@@ -662,7 +662,7 @@ ctc_text_is_reference_chinese_punc(uint32 rune) {
 
 static bool
 ctc_text_is_reference_armenian_punc(uint32 rune) {
-    if ((rune >= 0x055A) && (rune <= 0x055F)) {
+    if (BETWEEN(rune, 0x055A, 0x055F)) {
         return true;
     }
     if (rune == 0x0589) {
@@ -710,7 +710,7 @@ ctc_text_is_reference_punctuation(uint32 rune) {
     if (ctc_text_is_reference_armenian_punc(rune)) {
         return true;
     }
-    if ((rune >= 0x2000) && (rune <= 0x206F)) {
+    if (BETWEEN(rune, 0x2000, 0x206F)) {
         return true;
     }
 

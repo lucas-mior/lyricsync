@@ -573,7 +573,7 @@ ort_model_get_io_info(OrtContext *context, OrtModel *model) {
         return false;
     }
 
-    if ((count < 1) || (count > INT32_MAX)) {
+    if (!BETWEEN(count, 1, INT32_MAX)) {
         error2("unsupported ONNX input count: %lld\n", (int64)count);
         return false;
     }
@@ -585,7 +585,7 @@ ort_model_get_io_info(OrtContext *context, OrtModel *model) {
         return false;
     }
 
-    if ((count < 1) || (count > INT32_MAX)) {
+    if (!BETWEEN(count, 1, INT32_MAX)) {
         error2("unsupported ONNX output count: %lld\n", (int64)count);
         return false;
     }

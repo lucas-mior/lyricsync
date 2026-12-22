@@ -360,7 +360,7 @@ main_parse_int32(char *value, char *name, int32 *out) {
         error2("%s must be an integer: %s\n", name, value);
         return false;
     }
-    if ((result < 0) || (result > INT32_MAX)) {
+    if (!BETWEEN(result, 0, INT32_MAX)) {
         error2("%s is outside the supported range: %s\n", name, value);
         return false;
     }
