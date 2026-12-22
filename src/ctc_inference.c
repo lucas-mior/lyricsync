@@ -96,6 +96,7 @@ lrc_ctc_emissions_shape_valid(int64 *shape, int32 shape_len, int64 *row_count,
                                      -1);
         return false;
     }
+
     total_emissions = rows*row_emissions;
     if (total_emissions > INT64_MAX/vocab) {
         lrc_ctc_inference_result_set(result,
@@ -216,6 +217,7 @@ lrc_ctc_emissions_value_count(int64 emission_count, int64 vocabulary_size,
                                      -1);
         return false;
     }
+
     *value_count = 0;
     if ((emission_count <= 0) || (vocabulary_size <= 0)) {
         lrc_ctc_inference_result_set(result,
@@ -266,6 +268,7 @@ lrc_ctc_emissions_input_chunks_ready(LrcCtcModelInput *input,
                                      -1);
         return false;
     }
+
     if (input->chunked) {
         if ((input->original_emission_count <= 0)
             || (input->window_frame_count <= 0)
@@ -296,6 +299,7 @@ lrc_ctc_emissions_output_frame_count(LrcCtcModelInput *input,
                                      -1);
         return false;
     }
+
     *output_frame_count = 0;
     if ((input == NULL) || (raw_chunk_emission_count <= 0)) {
         lrc_ctc_inference_result_set(result,
@@ -341,6 +345,7 @@ lrc_ctc_emissions_chunk_trim_range(LrcCtcModelInput *input,
                                      chunk_index);
         return false;
     }
+
     *kept_offset = 0;
     *kept_count = 0;
     if (raw_chunk_emission_count <= 0) {

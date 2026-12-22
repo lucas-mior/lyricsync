@@ -179,6 +179,7 @@ lrc_ctc_align_graph_label_count(int32 target_token_count,
                                  -1, -1);
         return false;
     }
+
     *label_count = 0;
 
     if (target_token_count <= 0) {
@@ -222,6 +223,7 @@ lrc_ctc_align_graph_state_count_for_mode(int32 target_token_count,
                                  -1, -1);
         return false;
     }
+
     *state_count = 0;
 
     if (!lrc_ctc_align_graph_label_count(target_token_count,
@@ -252,6 +254,7 @@ lrc_ctc_align_checked_multiply(int64 left, int64 right, int64 *out,
                                  left, right);
         return false;
     }
+
     *out = 0;
 
     if ((left < 0) || (right < 0)) {
@@ -772,6 +775,7 @@ lrc_ctc_trellis_dimensions_valid(int32 frame_count, int32 target_token_count,
                                  frame_count, target_token_count);
         return false;
     }
+
     *cell_count = 0;
 
     if (frame_count <= 0) {
@@ -1026,6 +1030,7 @@ lrc_ctc_emission_value(LrcCtcEmissions *emissions, int32 frame_index,
     if ((int32)token_id == emissions->vocabulary_size) {
         return 0.0f;
     }
+
     ASSERT_LT_VAR((int32)token_id, emissions->vocabulary_size);
 
     index = frame_index*emissions->vocabulary_size + token_id;
@@ -1867,6 +1872,7 @@ lrc_ctc_path_to_segments(LrcCtcPath *path, LrcCtcEmissions *emissions,
             lrc_ctc_path_segments_destroy(segments);
             return false;
         }
+
         score_sum += score;
         score_count += 1;
     }
@@ -2646,6 +2652,7 @@ lrc_ctc_path_to_padded_spans_with_plan(LrcCtcPath *path,
     if (lrc_ctc_align_plan_missing(plan, result)) {
         return false;
     }
+
     segment_starts = plan->target_segment_starts;
 
     return lrc_ctc_path_to_padded_spans_for_mode(path, emissions,
@@ -2994,6 +3001,7 @@ lrc_ctc_segment_word_count(LrcCtcTokenSpans *token_spans,
                                      span->token_index);
             return false;
         }
+
         if (token->segment_index != previous_segment_index) {
             *word_count += 1;
             previous_segment_index = token->segment_index;
@@ -3121,6 +3129,7 @@ lrc_ctc_token_spans_to_segment_word_spans(LrcCtcTokenSpans *token_spans,
             lrc_ctc_word_spans_destroy(word_spans);
             return false;
         }
+
         if ((word == NULL)
             || (token->segment_index != previous_segment_index)) {
             word_index += 1;
@@ -3196,6 +3205,7 @@ lrc_ctc_word_count(LrcCtcTokenSpans *token_spans, LrcCtcTokenizedText *tokens,
                                        result)) {
             return false;
         }
+
         if ((previous_end >= 0)
             && (previous_end < token->normalized_start)
             && lrc_ctc_normalized_range_has_space(normalized,
@@ -3221,6 +3231,7 @@ lrc_ctc_word_count(LrcCtcTokenSpans *token_spans, LrcCtcTokenizedText *tokens,
                                      token->normalized_start, i);
             return false;
         }
+
         if (!in_word) {
             *word_count += 1;
             in_word = true;
@@ -3348,6 +3359,7 @@ lrc_ctc_token_spans_to_word_spans(LrcCtcTokenSpans *token_spans,
             lrc_ctc_word_spans_destroy(word_spans);
             return false;
         }
+
         if ((previous_end >= 0)
             && (previous_end < token->normalized_start)
             && lrc_ctc_normalized_range_has_space(normalized,
@@ -3391,6 +3403,7 @@ lrc_ctc_token_spans_to_word_spans(LrcCtcTokenSpans *token_spans,
             lrc_ctc_word_spans_destroy(word_spans);
             return false;
         }
+
         previous_token_index = token_span->token_index;
         previous_end = token->normalized_end;
     }
@@ -3552,6 +3565,7 @@ lrc_ctc_line_inputs_ready(LrcCtcWordSpans *word_spans,
                                      -1, i);
             return false;
         }
+
         if (i > 0) {
             previous = word_spans->spans + i - 1;
             if ((word->token_start_index < previous->token_end_index)
@@ -3702,6 +3716,7 @@ lrc_ctc_word_spans_to_line_timestamps(LrcCtcWordSpans *word_spans,
                                    result)) {
         return false;
     }
+
     lrc_ctc_line_timestamps_destroy(line_timestamps);
     if (!lrc_ctc_count_line_timestamp_entries(word_spans,
                                               normalized,
@@ -4440,11 +4455,13 @@ ctc_align_make_line_timed_token_frames(LrcParsedFile *expected,
                                                    &timestamp_seconds)) {
                 return false;
             }
+
             line_start_frame = ctc_align_seconds_to_frame(timestamp_seconds,
                                                           frame_duration);
             if (line_start_frame < 0) {
                 return false;
             }
+
             if ((i > 0) && (line_start_frame > 0)) {
                 line_start_frame -= 1;
             }
@@ -4460,6 +4477,7 @@ ctc_align_make_line_timed_token_frames(LrcParsedFile *expected,
         if (frame <= previous_frame) {
             return false;
         }
+
         token_frames[i] = frame;
         previous_frame = frame;
         line_token_offset += 1;
@@ -4468,6 +4486,7 @@ ctc_align_make_line_timed_token_frames(LrcParsedFile *expected,
     if (previous_frame > INT32_MAX - 2) {
         return false;
     }
+
     *frame_count = previous_frame + 2;
 
     return true;
@@ -4521,6 +4540,7 @@ ctc_align_parsed_files_close(LrcParsedFile *actual, LrcParsedFile *expected,
             error2("LRC line %d text mismatch\n", i);
             return false;
         }
+
         if (expected_line->kind != LRC_PARSED_LINE_KIND_TIMESTAMPED) {
             continue;
         }
@@ -4573,6 +4593,7 @@ ctc_align_output_lines_from_timestamps(LrcLyrics *lyrics,
                                                        &hundredths, &result)) {
                 return false;
             }
+
             lines[i].kind = LRC_OUTPUT_LINE_KIND_TIMESTAMPED;
             lines[i].timestamp_hundredths = hundredths;
             break;

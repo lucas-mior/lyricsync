@@ -43,6 +43,7 @@ audio_prepare_output_format(AudioIoFormat *format, char *container_format) {
     if ((format == NULL) || (container_format == NULL)) {
         return;
     }
+
     if (lrc_audio_format_is(container_format, LRC_AUDIO_FORMAT_OPUS)
         && !audio_opus_sample_rate_valid(format->sample_rate)) {
         format->sample_rate = 48000;
@@ -266,6 +267,7 @@ audio_interleaved_buffer_create(AudioBuffer *audio,
     if (sample_count > INT64_MAX/SIZEOF(*samples)) {
         return false;
     }
+
     sample_size = sample_count*SIZEOF(*samples);
 
     samples = malloc2(sample_size);
@@ -336,6 +338,7 @@ audio_write_file_format(AudioBuffer *audio, char *path, char *container_format,
     if (!format_info->supports_streaming) {
         return false;
     }
+
     container_format = format_info->name;
     argv[AUDIO_WRITE_CONTAINER_FORMAT_ARG] = container_format;
 
