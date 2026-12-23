@@ -64,10 +64,10 @@ lrc_lyrics_normalized_reserve_segments(LrcLyricsNormalized *normalized,
 
 static bool
 lrc_lyrics_normalized_append_segment(LrcLyricsNormalized *normalized,
-                                     int32 line_index, int32 source_start,
-                                     int32 source_end, int32 normalized_start,
-                                     int32 normalized_end, int32 target_start,
-                                     int32 target_end) {
+                                     int32 line_index,
+                                     int32 source_start, int32 source_end,
+                                     int32 normalized_start, int32 normalized_end,
+                                     int32 target_start, int32 target_end) {
     CtcTextSegment *segment;
 
     if (source_end <= source_start) {
@@ -234,8 +234,8 @@ ctc_text_mapped_writer_append_bytes(CtcTextMappedWriter *writer,
 
 static bool
 ctc_text_mapped_writer_append_space(CtcTextMappedWriter *writer,
-                                    int32 line_index, int32 source_start,
-                                    int32 source_end) {
+                                    int32 line_index,
+                                    int32 source_start, int32 source_end) {
     char space;
 
     if (*writer->text_len <= 0) {
@@ -250,8 +250,7 @@ ctc_text_mapped_writer_append_space(CtcTextMappedWriter *writer,
                                                &space,
                                                1,
                                                line_index,
-                                               source_start,
-                                               source_end);
+                                               source_start, source_end);
 }
 
 static void
@@ -281,8 +280,7 @@ lrc_lyrics_normalized_append_bytes(LrcLyricsNormalized *normalized,
     return ctc_text_mapped_writer_append_bytes(&writer,
                                                bytes, bytes_len,
                                                line_index,
-                                               source_start,
-                                               source_end);
+                                               source_start, source_end);
 }
 
 static bool
@@ -299,14 +297,13 @@ lrc_lyrics_normalized_append_space(LrcLyricsNormalized *normalized,
 
 static bool
 lrc_lyrics_normalized_append_char(LrcLyricsNormalized *normalized, char c,
-                                  int32 line_index, int32 source_start,
-                                  int32 source_end) {
+                                  int32 line_index,
+                                  int32 source_start, int32 source_end) {
     return lrc_lyrics_normalized_append_bytes(normalized,
                                               &c,
                                               1,
                                               line_index,
-                                              source_start,
-                                              source_end);
+                                              source_start, source_end);
 }
 
 static bool
@@ -341,8 +338,9 @@ lrc_lyrics_normalized_append_target_space(LrcLyricsNormalized *normalized,
 
 static bool
 ctc_text_append_normalized_target(
-    LrcLyricsNormalized *normalized, int32 line_index, int32 normalized_start,
-    int32 normalized_end, int32 *target_start_out, int32 *target_end_out) {
+    LrcLyricsNormalized *normalized, int32 line_index,
+    int32 normalized_start, int32 normalized_end,
+    int32 *target_start_out, int32 *target_end_out) {
     int32 target_start;
 
     if (target_start_out) {
@@ -1596,8 +1594,8 @@ lrc_lyrics_normalize_split_segment(LrcLyrics *lyrics,
                                    LrcLyricsNormalized *normalized,
                                    LrcLyricsNormalizedLine *line_range,
                                    LrcLyricsPreprocessOptions *options,
-                                   int32 line_index, int32 source_start,
-                                   int32 source_end,
+                                   int32 line_index,
+                                   int32 source_start, int32 source_end,
                                    bool separate_from_previous,
                                    bool *wrote_line) {
     CtcUnicodeNormResult chunk;
@@ -1625,8 +1623,7 @@ lrc_lyrics_normalize_split_segment(LrcLyrics *lyrics,
         if (separate_from_previous && (normalized->text_len > 0)
             && !lrc_lyrics_normalized_append_space(normalized,
                                                    line_index,
-                                                   source_start,
-                                                   source_end)) {
+                                                   source_start, source_end)) {
             goto done;
         }
         if (line_range->normalized_start < 0) {
@@ -1638,8 +1635,7 @@ lrc_lyrics_normalize_split_segment(LrcLyrics *lyrics,
                                                 chunk.text.data,
                                                 chunk.text.len,
                                                 line_index,
-                                                source_start,
-                                                source_end)) {
+                                                source_start, source_end)) {
             goto done;
         }
         normalized_end = normalized->text_len;
@@ -1656,12 +1652,9 @@ lrc_lyrics_normalize_split_segment(LrcLyrics *lyrics,
 
     ok = lrc_lyrics_normalized_append_segment(normalized,
                                               line_index,
-                                              source_start,
-                                              source_end,
-                                              normalized_start,
-                                              normalized_end,
-                                              target_start,
-                                              target_end);
+                                              source_start, source_end,
+                                              normalized_start, normalized_end,
+                                              target_start, target_end);
 
 done:
     ctc_unicode_norm_result_destroy(&chunk);
@@ -1674,8 +1667,9 @@ lrc_lyrics_normalize_word_segment(LrcLyrics *lyrics,
                                   LrcLyricsNormalized *normalized,
                                   LrcLyricsNormalizedLine *line_range,
                                   LrcLyricsPreprocessOptions *options,
-                                  int32 line_index, int32 word_start,
-                                  int32 word_end, bool *wrote_line) {
+                                  int32 line_index,
+                                  int32 word_start, int32 word_end,
+                                  bool *wrote_line) {
     return lrc_lyrics_normalize_split_segment(lyrics,
                                               normalized,
                                               line_range,
@@ -1774,8 +1768,7 @@ lrc_lyrics_normalize_line_word(LrcLyrics *lyrics,
                                                line_range,
                                                options,
                                                line_index,
-                                               word_start,
-                                               word_end,
+                                               word_start, word_end,
                                                &wrote_line)) {
             return false;
         }
@@ -1792,15 +1785,15 @@ lrc_lyrics_normalize_char_segment(LrcLyrics *lyrics,
                                   LrcLyricsNormalized *normalized,
                                   LrcLyricsNormalizedLine *line_range,
                                   LrcLyricsPreprocessOptions *options,
-                                  int32 line_index, int32 char_start,
-                                  int32 char_end, bool *wrote_line) {
+                                  int32 line_index,
+                                  int32 char_start, int32 char_end,
+                                  bool *wrote_line) {
     return lrc_lyrics_normalize_split_segment(lyrics,
                                               normalized,
                                               line_range,
                                               options,
                                               line_index,
-                                              char_start,
-                                              char_end,
+                                              char_start, char_end,
                                               false,
                                               wrote_line);
 }
@@ -1889,16 +1882,14 @@ lrc_lyrics_normalize_with_options(LrcLyrics *lyrics,
                                                 normalized,
                                                 options,
                                                 i,
-                                                start,
-                                                end);
+                                                start, end);
             break;
         case LRC_LYRICS_PREPROCESS_SPLIT_SIZE_CHAR:
             ok = lrc_lyrics_normalize_line_char(lyrics,
                                                 normalized,
                                                 options,
                                                 i,
-                                                start,
-                                                end);
+                                                start, end);
             break;
         case LRC_LYRICS_PREPROCESS_SPLIT_SIZE_SENTENCE:
         case LRC_LYRICS_PREPROCESS_SPLIT_SIZE_COUNT:
@@ -2048,7 +2039,8 @@ ctc_text_test_assert_segment(LrcLyrics *lyrics, LrcLyricsNormalized *normalized,
                              int32 expected_normalized_start,
                              int32 expected_normalized_end,
                              int32 expected_target_start,
-                             int32 expected_target_end, char *expected_source) {
+                             int32 expected_target_end,
+                             char *expected_source) {
     CtcTextSegment *segment;
     int32 source_len;
 

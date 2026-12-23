@@ -1135,8 +1135,7 @@ lrc_ctc_debug_dump_write_path_segments(LrcCtcDebugDumpWriter *writer,
                                                     segment);
         lrc_ctc_debug_dump_printf(writer,
                                   "\t%d\t%d\t%.9g\t%.9g\t%.9g\t%d\t%d\n",
-                                  segment->start_frame,
-                                  segment->end_frame,
+                                  segment->start_frame, segment->end_frame,
                                   (double)segment->start_seconds,
                                   (double)segment->end_seconds,
                                   (double)segment->score,
@@ -1605,8 +1604,9 @@ lrc_pipeline_audio_db_bin(float db) {
 }
 
 static float
-lrc_pipeline_audio_silence_threshold_db(float *samples, int64 search_start,
-                                        int64 search_end, int64 window_count,
+lrc_pipeline_audio_silence_threshold_db(float *samples,
+                                        int64 search_start, int64 search_end,
+                                        int64 window_count,
                                         int64 hop_count,
                                         float noise_margin_db) {
     int64 bins[LRC_AUDIO_DB_BIN_COUNT] = {0};
@@ -3097,8 +3097,9 @@ pipeline_test_audio_fill(float *samples, int64 sample_count, float value) {
 
 static void
 pipeline_test_audio_fill_seconds(float *samples, int64 sample_count,
-                                 int32 sample_rate, float start_seconds,
-                                 float end_seconds, float value) {
+                                 int32 sample_rate,
+                                 float start_seconds, float end_seconds,
+                                 float value) {
     int64 start;
     int64 end;
 

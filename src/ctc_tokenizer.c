@@ -366,8 +366,7 @@ lrc_ctc_tokenizer_tokenize_normalized(LrcCtcTokenizer *tokenizer,
                                                           normalized_start);
             if (!lrc_ctc_tokenized_text_append(tokens,
                                                token_id,
-                                               normalized_start,
-                                               normalized_end,
+                                               normalized_start, normalized_end,
                                                line_index,
                                                segment_index,
                                                starts_segment)) {
@@ -417,8 +416,7 @@ lrc_ctc_tokenizer_tokenize_normalized(LrcCtcTokenizer *tokenizer,
                                                           normalized_start);
             if (!lrc_ctc_tokenized_text_append(tokens,
                                                token_id,
-                                               normalized_start,
-                                               normalized_end,
+                                               normalized_start, normalized_end,
                                                line_index,
                                                segment_index,
                                                starts_segment)) {

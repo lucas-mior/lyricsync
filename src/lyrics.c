@@ -267,8 +267,7 @@ lyrics_test_assert_line_range(LrcLyricsNormalized *normalized, int32 line_index,
 
     ASSERT(lrc_lyrics_normalized_line_range(normalized,
                                             line_index,
-                                            &start,
-                                            &end));
+                                            &start, &end));
     ASSERT_EQ(start, expected_start);
     ASSERT_EQ(end, expected_end);
 
@@ -284,8 +283,7 @@ lyrics_test_assert_no_line_range(
 
     ASSERT(!lrc_lyrics_normalized_line_range(normalized,
                                              line_index,
-                                             &start,
-                                             &end));
+                                             &start, &end));
     ASSERT_EQ(start, -1);
     ASSERT_EQ(end, -1);
     ASSERT(lrc_lyrics_normalized_line_kind(normalized, line_index)

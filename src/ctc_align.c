@@ -2838,8 +2838,8 @@ lrc_ctc_token_span_resolve_token(LrcCtcTokenSpan *span,
 }
 
 static bool
-lrc_ctc_normalized_range_is_space(LrcLyricsNormalized *normalized, int32 start,
-                                  int32 end) {
+lrc_ctc_normalized_range_is_space(LrcLyricsNormalized *normalized,
+                                  int32 start, int32 end) {
     ASSERT(normalized);
     ASSERT(normalized->text);
     ASSERT_GE(start, 0);
@@ -2856,8 +2856,8 @@ lrc_ctc_normalized_range_is_space(LrcLyricsNormalized *normalized, int32 start,
 }
 
 static bool
-lrc_ctc_normalized_range_has_space(LrcLyricsNormalized *normalized, int32 start,
-                                   int32 end) {
+lrc_ctc_normalized_range_has_space(LrcLyricsNormalized *normalized,
+                                   int32 start, int32 end) {
     ASSERT(normalized);
     ASSERT(normalized->text);
     ASSERT_GE(start, 0);
@@ -3475,10 +3475,8 @@ lrc_ctc_word_span_valid_for_lines(LrcCtcWordSpan *word,
                                  word_index);
         return false;
     }
-    if (!lrc_lyrics_normalized_line_range(normalized,
-                                          word->line_index,
-                                          &line_start,
-                                          &line_end)) {
+    if (!lrc_lyrics_normalized_line_range(normalized, word->line_index,
+                                          &line_start, &line_end)) {
         lrc_ctc_align_result_set(result, LS_ERROR_CTC_ALIGN_INVALID_WORD_SPANS,
                                  "CTC word span does not belong "
                                  "to an alignable lyric line",
@@ -4155,8 +4153,9 @@ ctc_align_make_emissions(LrcCtcEmissions *emissions, float *values,
 
 static void
 ctc_align_set_path_segment(LrcCtcPathSegments *segments, int32 segment_index,
-                           int32 token_index, int32 start_frame,
-                           int32 end_frame, int32 token_id, bool is_blank,
+                           int32 token_index,
+                           int32 start_frame, int32 end_frame,
+                           int32 token_id, bool is_blank,
                            bool is_star) {
     LrcCtcPathSegment *segment;
 
@@ -7419,8 +7418,7 @@ ctc_align_test_maxwell_word_line_mapping(void) {
         ASSERT_EQ(word->line_index, expected_lines[i]);
         ASSERT(lrc_lyrics_normalized_line_range(&normalized,
                                                 word->line_index,
-                                                &line_start,
-                                                &line_end));
+                                                &line_start, &line_end));
         ASSERT_GE_VAR(word->normalized_start, line_start);
         ASSERT_LE_VAR(word->normalized_end, line_end);
     }
@@ -7661,8 +7659,7 @@ ctc_align_test_maxwell_line_timestamp_comparison(void) {
         }
         ASSERT(lrc_lyrics_normalized_line_range(&normalized,
                                                 line->source_line_index,
-                                                &line_start,
-                                                &line_end));
+                                                &line_start, &line_end));
         word = word_spans.spans + word_index;
         word->word_index = word_index;
         word->token_start_index = word_index;

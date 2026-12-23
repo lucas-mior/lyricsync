@@ -436,8 +436,8 @@ lrc_parsed_file_append_line(LrcParsedFile *parsed, enum LrcParsedLineKind kind,
 }
 
 static bool
-lrc_parse_line(LrcParsedFile *parsed, int32 source_line_index, int32 line_start,
-               int32 line_end, LrcParseResult *result) {
+lrc_parse_line(LrcParsedFile *parsed, int32 source_line_index,
+               int32 line_start, int32 line_end, LrcParseResult *result) {
     char *line_text = parsed->text + line_start;
     int32 line_len = line_end - line_start;
     int32 timestamp_hundredths;
