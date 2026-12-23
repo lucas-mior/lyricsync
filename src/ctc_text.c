@@ -66,7 +66,8 @@ static bool
 lrc_lyrics_normalized_append_segment(LrcLyricsNormalized *normalized,
                                      int32 line_index,
                                      int32 source_start, int32 source_end,
-                                     int32 normalized_start, int32 normalized_end,
+                                     int32 normalized_start,
+                                     int32 normalized_end,
                                      int32 target_start, int32 target_end) {
     CtcTextSegment *segment;
 
@@ -285,8 +286,8 @@ lrc_lyrics_normalized_append_bytes(LrcLyricsNormalized *normalized,
 
 static bool
 lrc_lyrics_normalized_append_space(LrcLyricsNormalized *normalized,
-                                   int32 line_index, int32 source_start,
-                                   int32 source_end) {
+                                   int32 line_index,
+                                   int32 source_start, int32 source_end) {
     CtcTextMappedWriter writer;
 
     ctc_text_normalized_writer(&writer, normalized);
@@ -1675,8 +1676,7 @@ lrc_lyrics_normalize_word_segment(LrcLyrics *lyrics,
                                               line_range,
                                               options,
                                               line_index,
-                                              word_start,
-                                              word_end,
+                                              word_start, word_end,
                                               true,
                                               wrote_line);
 }
