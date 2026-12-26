@@ -4820,7 +4820,7 @@ ctc_align_test_graph_rejects_bad_inputs(void) {
         fatal(ctc_align_test_fail("missing graph tokens accepted"));
     }
     ASSERT_EQ_ENUM(result.header.result_error,
-                    LS_ERROR_CTC_ALIGN_INVALID_ARGUMENT);
+                   LS_ERROR_CTC_ALIGN_INVALID_ARGUMENT);
 
     if (lrc_ctc_align_graph_build(&graph, tokens, 0, &result)) {
         fatal(ctc_align_test_fail("zero graph tokens accepted"));
