@@ -104,9 +104,7 @@ lrc_ctc_align_graph_destroy(LrcCtcAlignGraph *graph) {
     }
 
     free2(graph->states, graph->state_count*SIZEOF(*graph->states));
-
     memset64(graph, 0, SIZEOF(*graph));
-
     return;
 }
 

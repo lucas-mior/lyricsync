@@ -707,8 +707,7 @@ ctc_model_test_defaults_and_invalid_inputs(void) {
     ASSERT_EQ(config.inputs_to_logits_ratio, 320);
     ASSERT_EQ(config.window_seconds, 30);
     ASSERT_EQ(config.context_seconds, 2);
-    ASSERT_EQ_ENUM(result.header.result_error,
-                    LS_ERROR_NONE);
+    ASSERT_EQ_ENUM(result.header.result_error, LS_ERROR_NONE);
     ASSERT(strequal(result.header.message, "ok"));
     ASSERT_EQ(result.sample_index, -1);
     ASSERT(input.samples == NULL);
@@ -718,14 +717,14 @@ ctc_model_test_defaults_and_invalid_inputs(void) {
         fatal(ctc_model_test_fail("null input destination accepted"));
     }
     ASSERT_EQ_ENUM(result.header.result_error,
-                    LS_ERROR_CTC_MODEL_INPUT_INVALID_ARGUMENT);
+                                           LS_ERROR_CTC_MODEL_INPUT_INVALID_ARGUMENT);
 
     config.sample_rate = 0;
     if (lrc_ctc_model_input_prepare(&input, &audio, &config, &result)) {
         fatal(ctc_model_test_fail("invalid sample rate accepted"));
     }
     ASSERT_EQ_ENUM(result.header.result_error,
-                    LS_ERROR_CTC_MODEL_INPUT_INVALID_SAMPLE_RATE);
+                                           LS_ERROR_CTC_MODEL_INPUT_INVALID_SAMPLE_RATE);
 
     lrc_ctc_model_config_init(&config);
     config.inputs_to_logits_ratio = 0;
@@ -733,7 +732,7 @@ ctc_model_test_defaults_and_invalid_inputs(void) {
         fatal(ctc_model_test_fail("invalid stride ratio accepted"));
     }
     ASSERT_EQ_ENUM(result.header.result_error,
-                    LS_ERROR_CTC_MODEL_INPUT_INVALID_RATIO);
+                                           LS_ERROR_CTC_MODEL_INPUT_INVALID_RATIO);
 
     lrc_ctc_model_config_init(&config);
     config.sample_rate = 8000;
@@ -741,7 +740,7 @@ ctc_model_test_defaults_and_invalid_inputs(void) {
         fatal(ctc_model_test_fail("mismatched audio sample rate accepted"));
     }
     ASSERT_EQ_ENUM(result.header.result_error,
-                    LS_ERROR_CTC_MODEL_INPUT_AUDIO_SAMPLE_RATE);
+                                           LS_ERROR_CTC_MODEL_INPUT_AUDIO_SAMPLE_RATE);
 
     lrc_ctc_model_config_init(&config);
     samples[1] = NAN;
@@ -749,7 +748,7 @@ ctc_model_test_defaults_and_invalid_inputs(void) {
         fatal(ctc_model_test_fail("non-finite sample accepted"));
     }
     ASSERT_EQ_ENUM(result.header.result_error,
-                    LS_ERROR_CTC_MODEL_INPUT_NON_FINITE_SAMPLE);
+                                           LS_ERROR_CTC_MODEL_INPUT_NON_FINITE_SAMPLE);
     ASSERT_EQ(result.sample_index, 1);
     samples[1] = 0.1f;
 
@@ -1090,7 +1089,7 @@ ctc_model_test_rejects_unaligned_window_or_context(void) {
         fatal(ctc_model_test_fail("unaligned window accepted"));
     }
     ASSERT_EQ_ENUM(result.header.result_error,
-                   LS_ERROR_CTC_MODEL_INPUT_INVALID_WINDOW);
+                                           LS_ERROR_CTC_MODEL_INPUT_INVALID_WINDOW);
 
     config.inputs_to_logits_ratio = 4;
     config.window_seconds = 2;
@@ -1100,7 +1099,7 @@ ctc_model_test_rejects_unaligned_window_or_context(void) {
         fatal(ctc_model_test_fail("unaligned context accepted"));
     }
     ASSERT_EQ_ENUM(result.header.result_error,
-                   LS_ERROR_CTC_MODEL_INPUT_INVALID_CONTEXT);
+                                           LS_ERROR_CTC_MODEL_INPUT_INVALID_CONTEXT);
 
     lrc_ctc_model_input_destroy(&input);
 
@@ -1145,7 +1144,7 @@ ctc_model_test_validates_model_io(void) {
         fatal(ctc_model_test_fail("non-float IO accepted"));
     }
     ASSERT_EQ_ENUM(result.header.result_error,
-                   LS_ERROR_CTC_MODEL_INPUT_INVALID_MODEL_IO);
+                                           LS_ERROR_CTC_MODEL_INPUT_INVALID_MODEL_IO);
 
     info.is_float32 = true;
     info.shape_len = 3;
@@ -1154,7 +1153,7 @@ ctc_model_test_validates_model_io(void) {
         fatal(ctc_model_test_fail("rank-3 IO accepted"));
     }
     ASSERT_EQ_ENUM(result.header.result_error,
-                   LS_ERROR_CTC_MODEL_INPUT_INVALID_MODEL_IO);
+                                           LS_ERROR_CTC_MODEL_INPUT_INVALID_MODEL_IO);
 
     info.shape_len = 2;
     info.shape[0] = 1;
@@ -1164,7 +1163,7 @@ ctc_model_test_validates_model_io(void) {
         fatal(ctc_model_test_fail("mismatched IO width accepted"));
     }
     ASSERT_EQ_ENUM(result.header.result_error,
-                   LS_ERROR_CTC_MODEL_INPUT_INVALID_MODEL_IO);
+                                           LS_ERROR_CTC_MODEL_INPUT_INVALID_MODEL_IO);
 
     lrc_ctc_model_input_destroy(&input);
 

@@ -2306,7 +2306,7 @@ ctc_inference_test_onnx_chunk_output_shape(void) {
         fatal(ctc_inference_test_fail("multi-row chunk output accepted"));
     }
     ASSERT_EQ_ENUM(result.header.result_error,
-                    LS_ERROR_CTC_INFERENCE_INVALID_OUTPUT);
+                                           LS_ERROR_CTC_INFERENCE_INVALID_OUTPUT);
 
     return;
 }
@@ -2341,7 +2341,7 @@ ctc_inference_test_rank3_rejects_mismatched_chunks(void) {
         fatal(ctc_inference_test_fail("mismatched rank-3 chunks accepted"));
     }
     ASSERT_EQ_ENUM(result.header.result_error,
-                    LS_ERROR_CTC_INFERENCE_INVALID_OUTPUT);
+                                           LS_ERROR_CTC_INFERENCE_INVALID_OUTPUT);
 
     return;
 }
@@ -2362,20 +2362,20 @@ ctc_inference_test_rejects_invalid_inputs(void) {
         fatal(ctc_inference_test_fail("missing backend accepted"));
     }
     ASSERT_EQ_ENUM(result.header.result_error,
-                    LS_ERROR_CTC_INFERENCE_INVALID_ARGUMENT);
+                                           LS_ERROR_CTC_INFERENCE_INVALID_ARGUMENT);
 
     if (lrc_ctc_inference_run(&backend, NULL, &emissions, &result)) {
         fatal(ctc_inference_test_fail("missing input accepted"));
     }
     ASSERT_EQ_ENUM(result.header.result_error,
-                    LS_ERROR_CTC_INFERENCE_INVALID_ARGUMENT);
+                                           LS_ERROR_CTC_INFERENCE_INVALID_ARGUMENT);
 
     input.samples = NULL;
     if (lrc_ctc_inference_run(&backend, &input, &emissions, &result)) {
         fatal(ctc_inference_test_fail("unprepared input accepted"));
     }
     ASSERT_EQ_ENUM(result.header.result_error,
-                    LS_ERROR_CTC_INFERENCE_INVALID_INPUT);
+                                           LS_ERROR_CTC_INFERENCE_INVALID_INPUT);
     ctc_inference_make_input(&input);
 
     if (lrc_ctc_fake_inference_set(&fake, values, 1, 2)) {
@@ -2384,7 +2384,7 @@ ctc_inference_test_rejects_invalid_inputs(void) {
             fatal(ctc_inference_test_fail("non-finite emissions accepted"));
         }
         ASSERT_EQ_ENUM(result.header.result_error,
-                        LS_ERROR_CTC_INFERENCE_NON_FINITE_OUTPUT);
+                                           LS_ERROR_CTC_INFERENCE_NON_FINITE_OUTPUT);
         ASSERT_EQ(result.output_index, 1);
     } else {
         fatal(ctc_inference_test_fail("set non-finite fake emissions"));
@@ -2550,7 +2550,7 @@ ctc_inference_test_rejects_invalid_probability_conversion(void) {
         fatal(ctc_inference_test_fail("zero probability accepted"));
     }
     ASSERT_EQ_ENUM(result.header.result_error,
-                    LS_ERROR_CTC_INFERENCE_INVALID_PROBABILITY);
+                                           LS_ERROR_CTC_INFERENCE_INVALID_PROBABILITY);
     ASSERT_EQ(result.output_index, 1);
 
     values[1] = 1.0f;
@@ -2564,7 +2564,7 @@ ctc_inference_test_rejects_invalid_probability_conversion(void) {
         fatal(ctc_inference_test_fail("invalid value kind accepted"));
     }
     ASSERT_EQ_ENUM(result.header.result_error,
-                    LS_ERROR_CTC_INFERENCE_INVALID_ARGUMENT);
+                                           LS_ERROR_CTC_INFERENCE_INVALID_ARGUMENT);
 
     lrc_ctc_emissions_destroy(&emissions);
 
@@ -2609,7 +2609,7 @@ ctc_inference_test_optional_onnx_backend(void) {
         fatal(ctc_inference_test_fail("disabled ONNX backend loaded"));
     }
     ASSERT_EQ_ENUM(result.header.result_error,
-                    LS_ERROR_CTC_INFERENCE_BACKEND_UNAVAILABLE);
+                                           LS_ERROR_CTC_INFERENCE_BACKEND_UNAVAILABLE);
 #endif
 
     return;
