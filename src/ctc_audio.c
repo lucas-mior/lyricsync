@@ -228,7 +228,8 @@ ctc_audio_test_defaults_and_invalid_inputs(void) {
     if (lrc_ctc_audio_decode_file(&audio, "song.wav", &config, &result)) {
         fatal(ctc_audio_test_fail("missing ffmpeg accepted"));
     }
-    ASSERT_EQ_ENUM(result.path_header.header.result_error, LS_ERROR_CTC_AUDIO_MISSING_FFMPEG);
+    ASSERT_EQ_ENUM(result.path_header.header.result_error,
+                   LS_ERROR_CTC_AUDIO_MISSING_FFMPEG);
 
     lrc_ctc_audio_config_init(&config);
     config.sample_rate = 0;
