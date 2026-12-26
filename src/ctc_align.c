@@ -4921,7 +4921,7 @@ ctc_align_test_score_rejects_few_repeated_frames(void) {
         fatal(ctc_align_test_fail("too-few repeated frames accepted"));
     }
     ASSERT_EQ_ENUM(result.header.result_error,
-                    LS_ERROR_CTC_ALIGN_IMPOSSIBLE_ALIGNMENT);
+                   LS_ERROR_CTC_ALIGN_IMPOSSIBLE_ALIGNMENT);
     ASSERT_EQ(result.frame_index, 2);
     ASSERT_EQ(result.token_index, 2);
     ASSERT(trellis.scores == NULL);
@@ -4938,8 +4938,7 @@ ctc_align_test_allocate_initializes_to_negative_infinity(void) {
         fatal(ctc_align_test_fail("allocate 3x3 trellis"));
     }
 
-    ASSERT_EQ_ENUM(result.header.result_error,
-                    LS_ERROR_NONE);
+    ASSERT_EQ_ENUM(result.header.result_error, LS_ERROR_NONE);
     ASSERT_EQ(trellis.frame_count, 3);
     ASSERT_EQ(trellis.target_token_count, 2);
     ASSERT_EQ(trellis.state_count, 5);
