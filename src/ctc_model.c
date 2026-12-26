@@ -707,7 +707,7 @@ ctc_model_test_defaults_and_invalid_inputs(void) {
     ASSERT_EQ(config.inputs_to_logits_ratio, 320);
     ASSERT_EQ(config.window_seconds, 30);
     ASSERT_EQ(config.context_seconds, 2);
-    ASSERT(result.header.result_error == LS_ERROR_NONE);
+    ASSERT_EQ_ENUM(result.header.result_error, LS_ERROR_NONE);
     ASSERT(strequal(result.header.message, "ok"));
     ASSERT_EQ(result.sample_index, -1);
     ASSERT(input.samples == NULL);
@@ -716,39 +716,34 @@ ctc_model_test_defaults_and_invalid_inputs(void) {
     if (lrc_ctc_model_input_prepare(NULL, &audio, &config, &result)) {
         fatal(ctc_model_test_fail("null input destination accepted"));
     }
-    ASSERT(result.header.result_error
-           == LS_ERROR_CTC_MODEL_INPUT_INVALID_ARGUMENT);
+    ASSERT_EQ_ENUM(result.header.result_error, LS_ERROR_CTC_MODEL_INPUT_INVALID_ARGUMENT);
 
     config.sample_rate = 0;
     if (lrc_ctc_model_input_prepare(&input, &audio, &config, &result)) {
         fatal(ctc_model_test_fail("invalid sample rate accepted"));
     }
-    ASSERT(result.header.result_error
-           == LS_ERROR_CTC_MODEL_INPUT_INVALID_SAMPLE_RATE);
+    ASSERT_EQ_ENUM(result.header.result_error, LS_ERROR_CTC_MODEL_INPUT_INVALID_SAMPLE_RATE);
 
     lrc_ctc_model_config_init(&config);
     config.inputs_to_logits_ratio = 0;
     if (lrc_ctc_model_input_prepare(&input, &audio, &config, &result)) {
         fatal(ctc_model_test_fail("invalid stride ratio accepted"));
     }
-    ASSERT(result.header.result_error
-           == LS_ERROR_CTC_MODEL_INPUT_INVALID_RATIO);
+    ASSERT_EQ_ENUM(result.header.result_error, LS_ERROR_CTC_MODEL_INPUT_INVALID_RATIO);
 
     lrc_ctc_model_config_init(&config);
     config.sample_rate = 8000;
     if (lrc_ctc_model_input_prepare(&input, &audio, &config, &result)) {
         fatal(ctc_model_test_fail("mismatched audio sample rate accepted"));
     }
-    ASSERT(result.header.result_error
-           == LS_ERROR_CTC_MODEL_INPUT_AUDIO_SAMPLE_RATE);
+    ASSERT_EQ_ENUM(result.header.result_error, LS_ERROR_CTC_MODEL_INPUT_AUDIO_SAMPLE_RATE);
 
     lrc_ctc_model_config_init(&config);
     samples[1] = NAN;
     if (lrc_ctc_model_input_prepare(&input, &audio, &config, &result)) {
         fatal(ctc_model_test_fail("non-finite sample accepted"));
     }
-    ASSERT(result.header.result_error
-           == LS_ERROR_CTC_MODEL_INPUT_NON_FINITE_SAMPLE);
+    ASSERT_EQ_ENUM(result.header.result_error, LS_ERROR_CTC_MODEL_INPUT_NON_FINITE_SAMPLE);
     ASSERT_EQ(result.sample_index, 1);
     samples[1] = 0.1f;
 
@@ -772,17 +767,17 @@ ctc_model_test_prepares_short_input(void) {
         fatal(ctc_model_test_fail("prepare short input"));
     }
 
-    ASSERT(result.header.result_error == LS_ERROR_NONE);
+    ASSERT_EQ_ENUM(result.header.result_error, LS_ERROR_NONE);
     ASSERT(!input.chunked);
     ASSERT_EQ(input.sample_rate, 16000);
     ASSERT_EQ(input.inputs_to_logits_ratio, 320);
-    ASSERT(input.original_sample_count == LENGTH(samples));
-    ASSERT(input.sample_count == LENGTH(samples));
+    ASSERT_EQ(input.original_sample_count, LENGTH(samples));
+    ASSERT_EQ(input.sample_count, LENGTH(samples));
     ASSERT_EQ(input.row_count, 1);
-    ASSERT(input.row_sample_count == LENGTH(samples));
+    ASSERT_EQ(input.row_sample_count, LENGTH(samples));
     ASSERT_EQ(input.shape_len, 2);
     ASSERT_EQ(input.shape[0], 1);
-    ASSERT(input.shape[1] == LENGTH(samples));
+    ASSERT_EQ(input.shape[1], LENGTH(samples));
     ASSERT_EQ(input.extension_sample_count, 0);
     ASSERT_EQ(input.context_sample_count, 0);
     ASSERT_EQ(input.window_sample_count, 480000);
