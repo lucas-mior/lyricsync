@@ -236,7 +236,8 @@ ctc_audio_test_defaults_and_invalid_inputs(void) {
     if (lrc_ctc_audio_decode_file(&audio, "song.wav", &config, &result)) {
         fatal(ctc_audio_test_fail("invalid sample rate accepted"));
     }
-    ASSERT_EQ_ENUM(result.path_header.header.result_error, LS_ERROR_CTC_AUDIO_INVALID_SAMPLE_RATE);
+    ASSERT_EQ_ENUM(result.path_header.header.result_error,
+                   LS_ERROR_CTC_AUDIO_INVALID_SAMPLE_RATE);
 
     lrc_ctc_audio_destroy(&audio);
 
