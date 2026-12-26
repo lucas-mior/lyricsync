@@ -3175,7 +3175,7 @@ ctc_text_test_current_normalization_mapping(void) {
             == LRC_LYRICS_NORMALIZED_LINE_KIND_SECTION_MARKER);
     ASSERT_EQ(lrc_lyrics_normalized_line_at(&normalized, 0), 0);
     ASSERT_EQ(lrc_lyrics_normalized_line_at(&normalized,
-                                             normalized.text_len - 1), 2);
+                                            normalized.text_len - 1), 2);
 
     lrc_lyrics_normalized_destroy(&normalized);
     lrc_lyrics_destroy(&lyrics);
