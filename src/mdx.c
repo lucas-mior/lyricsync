@@ -883,8 +883,8 @@ main(void) {
     ASSERT_EQ(config.chunk_size, 0);
     ASSERT_EQ(config.trim, 0);
     ASSERT_EQ(config.gen_size, 0);
-    ASSERT(config.model_output == MDX_MODEL_OUTPUT_VOCALS);
-    ASSERT(config.clip_mode == MDX_CLIP_MODE_CLAMP);
+    ASSERT_EQ_ENUM(config.model_output, MDX_MODEL_OUTPUT_VOCALS);
+    ASSERT_EQ_ENUM(config.clip_mode, MDX_CLIP_MODE_CLAMP);
     ASSERT(mdx_float_close(mdx_output_sample(&config, 0.75f, 0.5f), 0.5175f));
     config.model_output = MDX_MODEL_OUTPUT_INSTRUMENTAL;
     ASSERT(mdx_float_close(mdx_output_sample(&config, 0.75f, 0.5f), 0.25875f));

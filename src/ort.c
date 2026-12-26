@@ -919,8 +919,8 @@ ort_test_empty_initializers(void) {
     ASSERT(context.environment == NULL);
     ASSERT(context.memory_info == NULL);
     ASSERT(context.allocator == NULL);
-    ASSERT(context.session_config.execution_provider
-           == ORT_EXECUTION_PROVIDER_AUTO);
+    ASSERT_EQ_ENUM(context.session_config.execution_provider,
+                    ORT_EXECUTION_PROVIDER_AUTO);
     ASSERT_EQ(context.session_config.device_id, 0);
     ASSERT(!context.session_config.print_info);
 
@@ -989,7 +989,7 @@ ort_test_execution_provider_parse(void) {
     if (!ort_execution_provider_parse("auto", &provider)) {
         fatal(ort_test_fail("parse auto provider"));
     }
-    ASSERT(provider == ORT_EXECUTION_PROVIDER_AUTO);
+    ASSERT_EQ_ENUM(provider, ORT_EXECUTION_PROVIDER_AUTO);
     ASSERT(strequal(ort_execution_provider_str(provider), "auto"));
 
     if (!ort_execution_provider_parse("cpu", &provider)) {
