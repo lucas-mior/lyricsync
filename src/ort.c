@@ -995,13 +995,13 @@ ort_test_execution_provider_parse(void) {
     if (!ort_execution_provider_parse("cpu", &provider)) {
         fatal(ort_test_fail("parse cpu provider"));
     }
-    ASSERT(provider == ORT_EXECUTION_PROVIDER_CPU);
+    ASSERT_EQ_ENUM(provider, ORT_EXECUTION_PROVIDER_CPU);
     ASSERT(strequal(ort_execution_provider_str(provider), "cpu"));
 
     if (!ort_execution_provider_parse("cuda", &provider)) {
         fatal(ort_test_fail("parse cuda provider"));
     }
-    ASSERT(provider == ORT_EXECUTION_PROVIDER_CUDA);
+    ASSERT_EQ_ENUM(provider, ORT_EXECUTION_PROVIDER_CUDA);
     ASSERT(strequal(ort_execution_provider_str(provider), "cuda"));
 
     if (ort_execution_provider_parse("gpu", &provider)) {
