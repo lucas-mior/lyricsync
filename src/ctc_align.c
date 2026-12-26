@@ -4891,7 +4891,7 @@ ctc_align_test_required_frame_count_for_tokens(void) {
     ASSERT_EQ(lrc_ctc_required_frame_count_for_tokens(repeated_tokens, 2), 3);
     ASSERT_EQ(lrc_ctc_required_frame_count_for_tokens(mixed_tokens, 4), 6);
     ASSERT_EQ(lrc_ctc_required_frame_count_for_tokens(separated_repeat_tokens,
-                                                     3), 3);
+                                                      3), 3);
     ASSERT_EQ(lrc_ctc_required_frame_count_for_tokens(NULL, 1), -1);
     ASSERT_EQ(lrc_ctc_required_frame_count_for_tokens(one_token, 0), -1);
 
@@ -6825,8 +6825,8 @@ ctc_align_test_word_spans_group_generated_words(void) {
     ASSERT_EQ(word_spans.spans[1].token_start_index, 3);
     ASSERT_EQ(word_spans.spans[1].token_end_index, 6);
     ASSERT_EQ_ENUM(ctc_align_float_close(word_spans.spans[0].start_seconds,
-                                 0.0f,
-                                 0.00001f));
+                                         0.0f,
+                                         0.00001f));
     ASSERT(ctc_align_float_close(word_spans.spans[0].end_seconds,
                                  0.2f,
                                  0.00001f));
@@ -7114,8 +7114,8 @@ ctc_align_test_words_keep_repeated_token_positions(void) {
     ASSERT_EQ(word_spans.spans[0].span_start_index, 0);
     ASSERT_EQ(word_spans.spans[0].span_end_index, 2);
     ASSERT_EQ_ENUM(ctc_align_float_close(word_spans.spans[0].start_seconds,
-                                 0.10f,
-                                 0.00001f));
+                                         0.10f,
+                                         0.00001f));
     ASSERT(ctc_align_float_close(word_spans.spans[0].end_seconds,
                                  0.40f,
                                  0.00001f));
@@ -7252,7 +7252,7 @@ ctc_align_test_line_timestamps_repeated_boundary_alignment(void) {
     ASSERT_EQ(word_spans.spans[1].line_index, 1);
     ASSERT_EQ(line_timestamps.line_count, 2);
     ASSERT_EQ_ENUM(line_timestamps.lines[0].kind,
-                    LRC_CTC_LINE_TIMESTAMP_KIND_TIMESTAMPED);
+                   LRC_CTC_LINE_TIMESTAMP_KIND_TIMESTAMPED);
     ASSERT_EQ(line_timestamps.lines[0].line_index, 0);
     ASSERT_EQ(line_timestamps.lines[0].word_start_index, 0);
     ASSERT_EQ(line_timestamps.lines[0].word_end_index, 1);
@@ -7490,7 +7490,7 @@ ctc_align_test_line_timestamps_from_generated_words(void) {
     ASSERT_EQ(line_timestamps.blank_line_count, 1);
 
     ASSERT_EQ_ENUM(line_timestamps.lines[0].kind,
-                    LRC_CTC_LINE_TIMESTAMP_KIND_TIMESTAMPED);
+                   LRC_CTC_LINE_TIMESTAMP_KIND_TIMESTAMPED);
     ASSERT_EQ(line_timestamps.lines[0].line_index, 0);
     ASSERT_EQ(line_timestamps.lines[0].word_start_index, 0);
     ASSERT_EQ(line_timestamps.lines[0].word_end_index, 2);
@@ -7670,8 +7670,8 @@ ctc_align_test_maxwell_line_timestamp_comparison(void) {
             continue;
         }
         ASSERT(lrc_lyrics_normalized_line_range(&normalized,
-                                              line->source_line_index,
-                                              &line_start, &line_end));
+                                                line->source_line_index,
+                                                &line_start, &line_end));
         word = word_spans.spans + word_index;
         word->word_index = word_index;
         word->token_start_index = word_index;
