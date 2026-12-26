@@ -1634,9 +1634,7 @@ ctc_inference_test_empty_initializers(void) {
     lrc_ctc_inference_result_init(&result);
     lrc_ctc_fake_inference_backend(&fake, &backend);
 
-    ASSERT_EQ_ENUM(result.header.result_error,
-
-                    LS_ERROR_NONE);
+    ASSERT_EQ_ENUM(result.header.result_error, LS_ERROR_NONE);
     ASSERT(strequal(result.header.message, "ok"));
     ASSERT_EQ(result.output_index, -1);
 
@@ -1679,9 +1677,7 @@ ctc_inference_test_fake_rank2(void) {
         fatal(ctc_inference_test_fail("run fake rank-2 backend"));
     }
 
-    ASSERT_EQ_ENUM(result.header.result_error,
-
-                    LS_ERROR_NONE);
+    ASSERT_EQ_ENUM(result.header.result_error, LS_ERROR_NONE);
     ASSERT_EQ(emissions.value_count, 6);
     ASSERT_EQ(emissions.row_count, 1);
     ASSERT_EQ(emissions.row_frame_count, 2);
