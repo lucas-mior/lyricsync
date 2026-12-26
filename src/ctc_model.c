@@ -801,7 +801,7 @@ ctc_model_test_prepares_short_input(void) {
     ASSERT_EQ(input.chunks[0].left_context_frames, 0);
     ASSERT_EQ(input.chunks[0].right_context_frames, 0);
     ASSERT_EQ(input.chunks[0].valid_output_start_frame, 0);
-    ASSERT(input.chunks[0].valid_output_frame_count == LENGTH(samples));
+    ASSERT_EQ(input.chunks[0].valid_output_frame_count, LENGTH(samples));
     ASSERT_EQ(input.chunks[0].raw_emission_start, 0);
     ASSERT_EQ(input.chunks[0].raw_emission_count, 1);
     ASSERT_EQ(input.chunks[0].trim_left_emissions, 0);
