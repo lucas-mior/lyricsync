@@ -4967,7 +4967,7 @@ ctc_align_test_rejects_invalid_dimensions(void) {
         fatal(ctc_align_test_fail("missing trellis accepted"));
     }
     ASSERT_EQ_ENUM(result.header.result_error,
-                    LS_ERROR_CTC_ALIGN_INVALID_ARGUMENT);
+                   LS_ERROR_CTC_ALIGN_INVALID_ARGUMENT);
 
     if (lrc_ctc_trellis_allocate(&trellis, 0, 1, &result)) {
         fatal(ctc_align_test_fail("zero frames accepted"));
