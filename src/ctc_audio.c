@@ -215,7 +215,8 @@ ctc_audio_test_defaults_and_invalid_inputs(void) {
     if (lrc_ctc_audio_decode_file(NULL, "song.wav", &config, &result)) {
         fatal(ctc_audio_test_fail("invalid null audio accepted"));
     }
-    ASSERT_EQ_ENUM(result.path_header.header.result_error, LS_ERROR_CTC_AUDIO_INVALID_ARGUMENT);
+    ASSERT_EQ_ENUM(result.path_header.header.result_error,
+                   LS_ERROR_CTC_AUDIO_INVALID_ARGUMENT);
 
     if (lrc_ctc_audio_decode_file(&audio, NULL, &config, &result)) {
         fatal(ctc_audio_test_fail("missing path accepted"));
