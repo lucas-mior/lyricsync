@@ -4826,21 +4826,20 @@ ctc_align_test_graph_rejects_bad_inputs(void) {
         fatal(ctc_align_test_fail("zero graph tokens accepted"));
     }
     ASSERT_EQ_ENUM(result.header.result_error,
-                    LS_ERROR_CTC_ALIGN_INVALID_DIMENSIONS);
+                   LS_ERROR_CTC_ALIGN_INVALID_DIMENSIONS);
 
     if (lrc_ctc_align_graph_state_count(1, NULL, &result)) {
         fatal(ctc_align_test_fail("missing state-count destination accepted"));
     }
     ASSERT_EQ_ENUM(result.header.result_error,
-                    LS_ERROR_CTC_ALIGN_INVALID_ARGUMENT);
+                   LS_ERROR_CTC_ALIGN_INVALID_ARGUMENT);
 
     if (lrc_ctc_align_graph_state_count(INT32_MAX/2 + 1,
                                         &state_count,
                                         &result)) {
         fatal(ctc_align_test_fail("huge graph state count accepted"));
     }
-    ASSERT_EQ_ENUM(result.header.result_error,
-                    LS_ERROR_CTC_ALIGN_TOO_LARGE);
+    ASSERT_EQ_ENUM(result.header.result_error, LS_ERROR_CTC_ALIGN_TOO_LARGE);
     ASSERT_EQ(state_count, 0);
     ASSERT(graph.states == NULL);
 
