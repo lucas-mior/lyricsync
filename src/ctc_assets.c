@@ -105,7 +105,8 @@ ctc_assets_test_config_defaults(void) {
 
     ASSERT(config.model_path == NULL);
     ASSERT(config.tokenizer_path == NULL);
-    ASSERT_EQ_ENUM(result.path_header.header.result_error, LS_ERROR_NONE);
+    ASSERT_EQ_ENUM(result.path_header.header.result_error,
+                    LS_ERROR_NONE);
     ASSERT(strequal(result.path_header.header.message, "ok"));
     ASSERT(result.path_header.path == NULL);
     ASSERT(assets.model_path == NULL);
@@ -146,7 +147,8 @@ ctc_assets_test_valid_generated_files(void) {
         test_remove_tree(temp_dir);
         fatal(ctc_assets_test_fail("validate generated files"));
     }
-    ASSERT_EQ_ENUM(result.path_header.header.result_error, LS_ERROR_NONE);
+    ASSERT_EQ_ENUM(result.path_header.header.result_error,
+                    LS_ERROR_NONE);
     ASSERT(strequal(result.path_header.header.message, "ok"));
     ASSERT(strequal(assets.model_path, model_path));
     ASSERT(strequal(assets.tokenizer_path, tokenizer_path));
@@ -168,7 +170,8 @@ ctc_assets_test_missing_model_path(void) {
     if (lrc_ctc_assets_validate(&assets, &config, &result)) {
         fatal(ctc_assets_test_fail("missing model path accepted"));
     }
-    ASSERT_EQ_ENUM(result.path_header.header.result_error, LS_ERROR_CTC_ASSETS_MISSING_MODEL_PATH);
+    ASSERT_EQ_ENUM(result.path_header.header.result_error,
+                    LS_ERROR_CTC_ASSETS_MISSING_MODEL_PATH);
     ASSERT(strequal(result.path_header.header.message,
                     "CTC model path is missing"));
     ASSERT(result.path_header.path == NULL);
@@ -188,7 +191,8 @@ ctc_assets_test_missing_tokenizer_path(void) {
     if (lrc_ctc_assets_validate(&assets, &config, &result)) {
         fatal(ctc_assets_test_fail("missing tokenizer path accepted"));
     }
-    ASSERT_EQ_ENUM(result.path_header.header.result_error, LS_ERROR_CTC_ASSETS_MISSING_TOKENIZER_PATH);
+    ASSERT_EQ_ENUM(result.path_header.header.result_error,
+                    LS_ERROR_CTC_ASSETS_MISSING_TOKENIZER_PATH);
     ASSERT(strequal(result.path_header.header.message,
                     "CTC tokenizer path is missing"));
     ASSERT(result.path_header.path == NULL);
@@ -224,7 +228,8 @@ ctc_assets_test_missing_model_file(void) {
         test_remove_tree(temp_dir);
         fatal(ctc_assets_test_fail("missing model file accepted"));
     }
-    ASSERT_EQ_ENUM(result.path_header.header.result_error, LS_ERROR_CTC_ASSETS_MODEL_NOT_FOUND);
+    ASSERT_EQ_ENUM(result.path_header.header.result_error,
+                    LS_ERROR_CTC_ASSETS_MODEL_NOT_FOUND);
     ASSERT(strequal(result.path_header.path, model_path));
     ASSERT(!assets.validated);
 
@@ -260,7 +265,8 @@ ctc_assets_test_missing_tokenizer_file(void) {
         test_remove_tree(temp_dir);
         fatal(ctc_assets_test_fail("missing tokenizer file accepted"));
     }
-    ASSERT_EQ_ENUM(result.path_header.header.result_error, LS_ERROR_CTC_ASSETS_TOKENIZER_NOT_FOUND);
+    ASSERT_EQ_ENUM(result.path_header.header.result_error,
+                    LS_ERROR_CTC_ASSETS_TOKENIZER_NOT_FOUND);
     ASSERT(strequal(result.path_header.path, tokenizer_path));
     ASSERT(!assets.validated);
 
