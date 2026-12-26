@@ -282,8 +282,8 @@ ctc_assets_test_invalid_arguments(void) {
     if (lrc_ctc_assets_validate(NULL, &config, &result)) {
         fatal(ctc_assets_test_fail("null assets accepted"));
     }
-    ASSERT(result.path_header.header.result_error
-           == LS_ERROR_CTC_ASSETS_INVALID_ARGUMENT);
+    ASSERT_EQ_ENUM(result.path_header.header.result_error,
+                   LS_ERROR_CTC_ASSETS_INVALID_ARGUMENT);
 
     if (lrc_ctc_assets_validate(&assets, NULL, &result)) {
         fatal(ctc_assets_test_fail("null config accepted"));
