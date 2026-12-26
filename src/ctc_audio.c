@@ -220,7 +220,8 @@ ctc_audio_test_defaults_and_invalid_inputs(void) {
     if (lrc_ctc_audio_decode_file(&audio, NULL, &config, &result)) {
         fatal(ctc_audio_test_fail("missing path accepted"));
     }
-    ASSERT_EQ_ENUM(result.path_header.header.result_error, LS_ERROR_CTC_AUDIO_MISSING_PATH);
+    ASSERT_EQ_ENUM(result.path_header.header.result_error,
+                   LS_ERROR_CTC_AUDIO_MISSING_PATH);
 
     config.ffmpeg_path = "";
     if (lrc_ctc_audio_decode_file(&audio, "song.wav", &config, &result)) {
