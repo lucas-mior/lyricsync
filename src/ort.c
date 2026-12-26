@@ -920,7 +920,7 @@ ort_test_empty_initializers(void) {
     ASSERT(context.memory_info == NULL);
     ASSERT(context.allocator == NULL);
     ASSERT_EQ_ENUM(context.session_config.execution_provider,
-                    ORT_EXECUTION_PROVIDER_AUTO);
+                   ORT_EXECUTION_PROVIDER_AUTO);
     ASSERT_EQ(context.session_config.device_id, 0);
     ASSERT(!context.session_config.print_info);
 

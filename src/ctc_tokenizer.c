@@ -970,7 +970,7 @@ ctc_tokenizer_test_rejects_duplicate_tokens(void) {
     }
 
     ASSERT_EQ_ENUM(result.path_header.header.result_error,
-                    LS_ERROR_CTC_TOKENIZER_DUPLICATE_TOKEN);
+                   LS_ERROR_CTC_TOKENIZER_DUPLICATE_TOKEN);
     ASSERT_EQ(result.line_index, 3);
     ASSERT_EQ(result.token_id, 1);
     ASSERT_EQ(tokenizer.token_count, 0);
@@ -1003,7 +1003,7 @@ ctc_tokenizer_test_requires_blank_token(void) {
     }
 
     ASSERT_EQ_ENUM(result.path_header.header.result_error,
-                    LS_ERROR_CTC_TOKENIZER_MISSING_BLANK);
+                   LS_ERROR_CTC_TOKENIZER_MISSING_BLANK);
     ASSERT_EQ(tokenizer.token_count, 0);
 
     lrc_ctc_tokenizer_destroy(&tokenizer);
@@ -1034,7 +1034,7 @@ ctc_tokenizer_test_rejects_empty_token_line(void) {
     }
 
     ASSERT_EQ_ENUM(result.path_header.header.result_error,
-                    LS_ERROR_CTC_TOKENIZER_EMPTY_TOKEN);
+                   LS_ERROR_CTC_TOKENIZER_EMPTY_TOKEN);
     ASSERT_EQ(result.line_index, 2);
     ASSERT_EQ(tokenizer.token_count, 0);
 
@@ -1072,7 +1072,7 @@ ctc_tokenizer_test_rejects_invalid_utf8(void) {
     }
 
     ASSERT_EQ_ENUM(result.path_header.header.result_error,
-                    LS_ERROR_CTC_TOKENIZER_INVALID_UTF8);
+                   LS_ERROR_CTC_TOKENIZER_INVALID_UTF8);
     ASSERT_EQ(result.line_index, 8);
     ASSERT_EQ(tokenizer.token_count, 0);
 
@@ -1177,7 +1177,7 @@ ctc_tokenizer_test_rejects_unsupported_normalized_token(void) {
     }
 
     ASSERT_EQ_ENUM(result.header.result_error,
-                    LS_ERROR_CTC_TOKENIZE_UNSUPPORTED_TOKEN);
+                   LS_ERROR_CTC_TOKENIZE_UNSUPPORTED_TOKEN);
     ASSERT_EQ(result.byte_offset, 2);
     ASSERT_EQ(result.line_index, 0);
     ASSERT_EQ(result.token_id, -1);
@@ -1436,7 +1436,7 @@ ctc_tokenizer_test_missing_path(void) {
     }
 
     ASSERT_EQ_ENUM(result.path_header.header.result_error,
-                    LS_ERROR_CTC_TOKENIZER_MISSING_PATH);
+                   LS_ERROR_CTC_TOKENIZER_MISSING_PATH);
     ASSERT(result.path_header.path == NULL);
     ASSERT_EQ(tokenizer.token_count, 0);
 

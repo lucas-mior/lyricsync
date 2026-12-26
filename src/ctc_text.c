@@ -3106,10 +3106,12 @@ ctc_text_test_default_options(void) {
 
     lrc_lyrics_preprocess_options_init(&options);
 
-    ASSERT(options.split_size == LRC_LYRICS_PREPROCESS_SPLIT_SIZE_WORD);
-    ASSERT(options.star_frequency
-           == LRC_LYRICS_PREPROCESS_STAR_FREQUENCY_EDGES);
-    ASSERT(options.romanization == LRC_LYRICS_PREPROCESS_ROMANIZATION_ICU);
+    ASSERT_EQ_ENUM(options.split_size,
+                   LRC_LYRICS_PREPROCESS_SPLIT_SIZE_WORD);
+    ASSERT_EQ_ENUM(options.star_frequency,
+                   LRC_LYRICS_PREPROCESS_STAR_FREQUENCY_EDGES);
+    ASSERT_EQ_ENUM(options.romanization,
+                   LRC_LYRICS_PREPROCESS_ROMANIZATION_ICU);
     ASSERT_EQ(options.language, "eng");
 
     return 0;
@@ -3172,8 +3174,8 @@ ctc_text_test_current_normalization_mapping(void) {
     ASSERT(lrc_lyrics_normalized_line_kind(&normalized, 1)
             == LRC_LYRICS_NORMALIZED_LINE_KIND_SECTION_MARKER);
     ASSERT_EQ(lrc_lyrics_normalized_line_at(&normalized, 0), 0);
-    ASSERT(lrc_lyrics_normalized_line_at(&normalized,
-                                         normalized.text_len - 1) == 2);
+    ASSERT_EQ(lrc_lyrics_normalized_line_at(&normalized,
+                                             normalized.text_len - 1), 2);
 
     lrc_lyrics_normalized_destroy(&normalized);
     lrc_lyrics_destroy(&lyrics);

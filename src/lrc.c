@@ -1015,7 +1015,7 @@ lrc_test_reject_malformed_timestamps(void) {
         fatal(lrc_test_fail("accepted bad seconds"));
     }
     ASSERT_EQ_ENUM(result.header.result_error,
-                    LS_ERROR_PARSE_MALFORMED_TIMESTAMP);
+                   LS_ERROR_PARSE_MALFORMED_TIMESTAMP);
     ASSERT_EQ(result.line_index, 0);
 
     memset64(&parsed, 0, SIZEOF(parsed));
@@ -1026,7 +1026,7 @@ lrc_test_reject_malformed_timestamps(void) {
         fatal(lrc_test_fail("accepted bad fraction"));
     }
     ASSERT_EQ_ENUM(result.header.result_error,
-                    LS_ERROR_PARSE_MALFORMED_TIMESTAMP);
+                   LS_ERROR_PARSE_MALFORMED_TIMESTAMP);
     ASSERT_EQ(result.line_index, 0);
 
     return;
@@ -1042,8 +1042,7 @@ lrc_test_reject_untimed_text(void) {
         lrc_parsed_file_destroy(&parsed);
         fatal(lrc_test_fail("accepted untimed text"));
     }
-    ASSERT_EQ_ENUM(result.header.result_error,
-                    LS_ERROR_PARSE_UNTIMED_TEXT);
+    ASSERT_EQ_ENUM(result.header.result_error, LS_ERROR_PARSE_UNTIMED_TEXT);
     ASSERT_EQ(result.line_index, 1);
 
     return;
@@ -1200,13 +1199,13 @@ lrc_test_format_reject_bad_inputs(void) {
         fatal(lrc_test_fail("accepted negative seconds"));
     }
     ASSERT_EQ_ENUM(result.header.result_error,
-                    LS_ERROR_FORMAT_INVALID_TIMESTAMP);
+                   LS_ERROR_FORMAT_INVALID_TIMESTAMP);
 
     if (lrc_timestamp_hundredths_from_seconds(INFINITY, &hundredths, &result)) {
         fatal(lrc_test_fail("accepted infinite seconds"));
     }
     ASSERT_EQ_ENUM(result.header.result_error,
-                    LS_ERROR_FORMAT_INVALID_TIMESTAMP);
+                   LS_ERROR_FORMAT_INVALID_TIMESTAMP);
 
     if (lrc_format_timestamp_hundredths(-1,
                                         buffer,
@@ -1216,7 +1215,7 @@ lrc_test_format_reject_bad_inputs(void) {
         fatal(lrc_test_fail("accepted negative hundredths"));
     }
     ASSERT_EQ_ENUM(result.header.result_error,
-                    LS_ERROR_FORMAT_INVALID_TIMESTAMP);
+                   LS_ERROR_FORMAT_INVALID_TIMESTAMP);
 
     if (lrc_format_timestamp_hundredths(0,
                                         buffer,
@@ -1231,7 +1230,7 @@ lrc_test_format_reject_bad_inputs(void) {
         fatal(lrc_test_fail("accepted missing line text"));
     }
     ASSERT_EQ_ENUM(result.header.result_error,
-                    LS_ERROR_FORMAT_INVALID_ARGUMENT);
+                   LS_ERROR_FORMAT_INVALID_ARGUMENT);
 
     str_free(&builder);
 
@@ -1407,31 +1406,31 @@ lrc_test_write_rejects_bad_inputs(void) {
         fatal(lrc_test_fail("accepted missing output path"));
     }
     ASSERT_EQ_ENUM(result.path_header.header.result_error,
-                    LS_ERROR_WRITE_INVALID_ARGUMENT);
+                   LS_ERROR_WRITE_INVALID_ARGUMENT);
 
     if (lrc_write_output_file("", lines, 1, &result)) {
         fatal(lrc_test_fail("accepted empty output path"));
     }
     ASSERT_EQ_ENUM(result.path_header.header.result_error,
-                    LS_ERROR_WRITE_INVALID_ARGUMENT);
+                   LS_ERROR_WRITE_INVALID_ARGUMENT);
 
     if (lrc_write_output_file("bad.lrc", NULL, 1, &result)) {
         fatal(lrc_test_fail("accepted missing output lines"));
     }
     ASSERT_EQ_ENUM(result.path_header.header.result_error,
-                    LS_ERROR_WRITE_INVALID_ARGUMENT);
+                   LS_ERROR_WRITE_INVALID_ARGUMENT);
 
     if (lrc_write_output_file("bad.lrc", lines, -1, &result)) {
         fatal(lrc_test_fail("accepted negative output line count"));
     }
     ASSERT_EQ_ENUM(result.path_header.header.result_error,
-                    LS_ERROR_WRITE_INVALID_ARGUMENT);
+                   LS_ERROR_WRITE_INVALID_ARGUMENT);
 
     if (lrc_write_output_file("bad.lrc", lines, 1, &result)) {
         fatal(lrc_test_fail("accepted negative output timestamp"));
     }
     ASSERT_EQ_ENUM(result.path_header.header.result_error,
-                    LS_ERROR_WRITE_INVALID_LINE);
+                   LS_ERROR_WRITE_INVALID_LINE);
     ASSERT_EQ(result.line_index, 0);
 
     lines[0].timestamp_hundredths = 0;
@@ -1441,7 +1440,7 @@ lrc_test_write_rejects_bad_inputs(void) {
         fatal(lrc_test_fail("accepted missing output line text"));
     }
     ASSERT_EQ_ENUM(result.path_header.header.result_error,
-                    LS_ERROR_WRITE_INVALID_LINE);
+                   LS_ERROR_WRITE_INVALID_LINE);
 
     return;
 }

@@ -359,7 +359,7 @@ lyrics_test_reject_empty(void) {
         fatal(lyrics_test_fail("empty text accepted"));
     }
     ASSERT_EQ_ENUM(result.path_header.header.result_error,
-                    LS_ERROR_LYRICS_LOAD_EMPTY);
+                   LS_ERROR_LYRICS_LOAD_EMPTY);
     ASSERT(lyrics.text == NULL);
     ASSERT_EQ(lyrics.line_count, 0);
 
@@ -394,7 +394,7 @@ lyrics_test_reject_invalid_utf8(void) {
         fatal(lyrics_test_fail("invalid utf8 accepted"));
     }
     ASSERT_EQ_ENUM(result.path_header.header.result_error,
-                    LS_ERROR_LYRICS_LOAD_INVALID_UTF8);
+                   LS_ERROR_LYRICS_LOAD_INVALID_UTF8);
     ASSERT_EQ(result.byte_offset, 3);
 
     test_remove_tree(temp_dir);
@@ -436,7 +436,7 @@ lyrics_test_normalize_punctuation_sections_and_mapping(void) {
     bang_offset = (int32)(bang - normalized.text);
     ASSERT_EQ(lrc_lyrics_normalized_line_at(&normalized, bang_offset), 2);
     ASSERT_EQ(lrc_lyrics_normalized_line_at(&normalized,
-                                        normalized.text_len - 1), 2);
+                                            normalized.text_len - 1), 2);
 
     lrc_lyrics_normalized_destroy(&normalized);
     lrc_lyrics_destroy(&lyrics);
@@ -533,11 +533,11 @@ lyrics_test_preprocess_option_defaults_preserve_normalization(void) {
 
     lrc_lyrics_preprocess_options_init(&options);
     ASSERT_EQ_ENUM(options.split_size,
-                    LRC_LYRICS_PREPROCESS_SPLIT_SIZE_WORD);
+                   LRC_LYRICS_PREPROCESS_SPLIT_SIZE_WORD);
     ASSERT_EQ_ENUM(options.star_frequency,
-                    LRC_LYRICS_PREPROCESS_STAR_FREQUENCY_EDGES);
+                   LRC_LYRICS_PREPROCESS_STAR_FREQUENCY_EDGES);
     ASSERT_EQ_ENUM(options.romanization,
-                    LRC_LYRICS_PREPROCESS_ROMANIZATION_ICU);
+                   LRC_LYRICS_PREPROCESS_ROMANIZATION_ICU);
     ASSERT_EQ(options.language, "eng");
 
     if (!lrc_lyrics_normalize(&lyrics, &default_normalized)) {

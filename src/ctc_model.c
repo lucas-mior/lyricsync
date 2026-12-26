@@ -1086,8 +1086,8 @@ ctc_model_test_rejects_unaligned_window_or_context(void) {
         lrc_ctc_model_input_destroy(&input);
         fatal(ctc_model_test_fail("unaligned window accepted"));
     }
-    ASSERT(result.header.result_error
-           == LS_ERROR_CTC_MODEL_INPUT_INVALID_WINDOW);
+    ASSERT_EQ_ENUM(result.header.result_error,
+                   LS_ERROR_CTC_MODEL_INPUT_INVALID_WINDOW);
 
     config.inputs_to_logits_ratio = 4;
     config.window_seconds = 2;
@@ -1096,8 +1096,8 @@ ctc_model_test_rejects_unaligned_window_or_context(void) {
         lrc_ctc_model_input_destroy(&input);
         fatal(ctc_model_test_fail("unaligned context accepted"));
     }
-    ASSERT(result.header.result_error
-           == LS_ERROR_CTC_MODEL_INPUT_INVALID_CONTEXT);
+    ASSERT_EQ_ENUM(result.header.result_error,
+                   LS_ERROR_CTC_MODEL_INPUT_INVALID_CONTEXT);
 
     lrc_ctc_model_input_destroy(&input);
 
@@ -1141,8 +1141,8 @@ ctc_model_test_validates_model_io(void) {
         lrc_ctc_model_input_destroy(&input);
         fatal(ctc_model_test_fail("non-float IO accepted"));
     }
-    ASSERT(result.header.result_error
-           == LS_ERROR_CTC_MODEL_INPUT_INVALID_MODEL_IO);
+    ASSERT_EQ_ENUM(result.header.result_error,
+                   LS_ERROR_CTC_MODEL_INPUT_INVALID_MODEL_IO);
 
     info.is_float32 = true;
     info.shape_len = 3;
@@ -1150,8 +1150,8 @@ ctc_model_test_validates_model_io(void) {
         lrc_ctc_model_input_destroy(&input);
         fatal(ctc_model_test_fail("rank-3 IO accepted"));
     }
-    ASSERT(result.header.result_error
-           == LS_ERROR_CTC_MODEL_INPUT_INVALID_MODEL_IO);
+    ASSERT_EQ_ENUM(result.header.result_error,
+                   LS_ERROR_CTC_MODEL_INPUT_INVALID_MODEL_IO);
 
     info.shape_len = 2;
     info.shape[0] = 1;
@@ -1160,8 +1160,8 @@ ctc_model_test_validates_model_io(void) {
         lrc_ctc_model_input_destroy(&input);
         fatal(ctc_model_test_fail("mismatched IO width accepted"));
     }
-    ASSERT(result.header.result_error
-           == LS_ERROR_CTC_MODEL_INPUT_INVALID_MODEL_IO);
+    ASSERT_EQ_ENUM(result.header.result_error,
+                   LS_ERROR_CTC_MODEL_INPUT_INVALID_MODEL_IO);
 
     lrc_ctc_model_input_destroy(&input);
 
