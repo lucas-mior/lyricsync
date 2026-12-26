@@ -4775,8 +4775,7 @@ ctc_align_test_graph_build_segment_stars(void) {
         fatal(ctc_align_test_fail("build segment-star graph"));
     }
 
-    ASSERT_EQ_ENUM(result.header.result_error,
-                    LS_ERROR_NONE);
+    ASSERT_EQ_ENUM(result.header.result_error, LS_ERROR_NONE);
     ASSERT_EQ(graph.target_token_count, 3);
     ASSERT_EQ(graph.state_count, 11);
     ASSERT_EQ_ENUM(graph.states[1].kind, LRC_CTC_ALIGN_STATE_STAR);
@@ -4815,7 +4814,7 @@ ctc_align_test_graph_rejects_bad_inputs(void) {
         fatal(ctc_align_test_fail("missing graph accepted"));
     }
     ASSERT_EQ_ENUM(result.header.result_error,
-                    LS_ERROR_CTC_ALIGN_INVALID_ARGUMENT);
+                   LS_ERROR_CTC_ALIGN_INVALID_ARGUMENT);
 
     if (lrc_ctc_align_graph_build(&graph, NULL, 1, &result)) {
         fatal(ctc_align_test_fail("missing graph tokens accepted"));
