@@ -4403,9 +4403,9 @@ static int32
 ctc_align_seconds_to_frame(float seconds, float frame_duration_seconds) {
     double frame;
 
-    ASSERT(isfinite(seconds));
+    ASSERT_FINITE(seconds);
     ASSERT_GE(seconds, 0.0f);
-    ASSERT(isfinite(frame_duration_seconds));
+    ASSERT_FINITE(frame_duration_seconds);
     ASSERT_GT(frame_duration_seconds, 0.0f);
 
     frame = (double)seconds/(double)frame_duration_seconds + 0.5;
