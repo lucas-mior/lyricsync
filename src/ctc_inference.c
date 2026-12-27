@@ -720,8 +720,8 @@ ctc_emissions_to_log_probabilities(LrcCtcEmissions *emissions,
 static bool
 ctc_emissions_build_trimmed_output(LrcCtcEmissions *emissions,
                                    LrcCtcModelInput *input, float *values,
-                                   int64 value_count, int64 *shape,
-                                   int32 shape_len,
+                                   int64 value_count,
+                                   int64 *shape, int32 shape_len,
                                    enum LrcCtcEmissionValuesKind values_kind,
                                    bool print_progress,
                                    LrcCtcInferenceResult *result) {

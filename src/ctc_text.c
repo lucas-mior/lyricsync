@@ -339,8 +339,9 @@ lrc_lyrics_normalized_append_target_space(LrcLyricsNormalized *normalized,
 
 static bool
 ctc_text_append_normalized_target(LrcLyricsNormalized *normalized,
-                                  int32 line_index, int32 normalized_start,
-                                  int32 normalized_end, int32 *target_start_out,
+                                  int32 line_index,
+                                  int32 normalized_start, int32 normalized_end,
+                                  int32 *target_start_out,
                                   int32 *target_end_out) {
     int32 target_start;
 
