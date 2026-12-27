@@ -641,9 +641,8 @@ lrc_ctc_emissions_log_softmax_row(float *row, int64 vocabulary_size,
 }
 
 static bool
-ctc_log_probability_row(
-    float *row, int64 vocabulary_size, int64 row_offset,
-    LrcCtcInferenceResult *result) {
+ctc_log_probability_row(float *row, int64 vocabulary_size, int64 row_offset,
+                        LrcCtcInferenceResult *result) {
     enum LsError invalid_error = LS_ERROR_CTC_INFERENCE_INVALID_PROBABILITY;
 
     if ((row == NULL) || (vocabulary_size <= 0)) {
@@ -674,9 +673,9 @@ ctc_log_probability_row(
 }
 
 static bool
-ctc_emissions_to_log_probabilities(
-    LrcCtcEmissions *emissions, enum LrcCtcEmissionValuesKind values_kind,
-    LrcCtcInferenceResult *result) {
+ctc_emissions_to_log_probabilities(LrcCtcEmissions *emissions,
+                                   enum LrcCtcEmissionValuesKind values_kind,
+                                   LrcCtcInferenceResult *result) {
     if (result) {
         lrc_ctc_inference_result_init(result);
     }
@@ -719,11 +718,13 @@ ctc_emissions_to_log_probabilities(
 }
 
 static bool
-ctc_emissions_build_trimmed_output(
-    LrcCtcEmissions *emissions, LrcCtcModelInput *input, float *values,
-    int64 value_count, int64 *shape, int32 shape_len,
-    enum LrcCtcEmissionValuesKind values_kind, bool print_progress,
-    LrcCtcInferenceResult *result) {
+ctc_emissions_build_trimmed_output(LrcCtcEmissions *emissions,
+                                   LrcCtcModelInput *input, float *values,
+                                   int64 value_count, int64 *shape,
+                                   int32 shape_len,
+                                   enum LrcCtcEmissionValuesKind values_kind,
+                                   bool print_progress,
+                                   LrcCtcInferenceResult *result) {
     if (!lrc_ctc_emissions_copy_model_output(emissions,
                                              input,
                                              values,

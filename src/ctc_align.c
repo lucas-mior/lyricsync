@@ -2103,9 +2103,9 @@ lrc_ctc_path_segments_to_aligned_token_intervals(
 }
 
 static bool
-ctc_interval_valid_for_padding(
-    LrcCtcAlignedTokenInterval *interval, int32 interval_index,
-    int32 segment_count, LrcCtcAlignResult *result) {
+ctc_interval_valid_for_padding(LrcCtcAlignedTokenInterval *interval,
+                               int32 interval_index, int32 segment_count,
+                               LrcCtcAlignResult *result) {
     if ((interval->segment_start_index < 0)
         || (interval->segment_end_index <= interval->segment_start_index)
         || (interval->segment_end_index > segment_count)) {
@@ -4083,11 +4083,15 @@ lrc_ctc_path_padded_spans_with_edge_stars(LrcCtcPath *path,
 }
 
 static bool
-lrc_ctc_path_padded_spans_with_segment_stars(
-    LrcCtcPath *path, LrcCtcEmissions *emissions, int32 *target_token_ids,
-    bool *target_segment_starts, int32 target_token_count, int32 star_token_id,
-    float frame_duration_seconds, LrcCtcTokenSpans *spans,
-    LrcCtcAlignResult *result) {
+lrc_ctc_path_padded_spans_with_segment_stars(LrcCtcPath *path,
+                                             LrcCtcEmissions *emissions,
+                                             int32 *target_token_ids,
+                                             bool *target_segment_starts,
+                                             int32 target_token_count,
+                                             int32 star_token_id,
+                                             float frame_duration_seconds,
+                                             LrcCtcTokenSpans *spans,
+                                             LrcCtcAlignResult *result) {
     LrcCtcAlignPlan plan;
 
     lrc_ctc_align_plan_init(&plan,
