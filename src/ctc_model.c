@@ -708,7 +708,7 @@ ctc_model_test_defaults_and_invalid_inputs(void) {
     ASSERT_EQ(config.window_seconds, 30);
     ASSERT_EQ(config.context_seconds, 2);
     ASSERT_EQ_ENUM(result.header.result_error, LS_ERROR_NONE);
-    ASSERT(strequal(result.header.message, "ok"));
+    ASSERT_EQ(result.header.message, "ok");
     ASSERT_EQ(result.sample_index, -1);
     ASSERT(input.samples == NULL);
     ASSERT_EQ(input.sample_count, 0);

@@ -434,9 +434,9 @@ vocals_test_request_defaults(void) {
     ASSERT(request.input_path == NULL);
     ASSERT(request.output_path == NULL);
     ASSERT(request.model_path == NULL);
-    ASSERT(strequal(request.temp_dir, "/tmp"));
-    ASSERT(strequal(request.ffmpeg_path, "ffmpeg"));
-    ASSERT(strequal(request.container_format, "wav"));
+    ASSERT_EQ(request.temp_dir, "/tmp");
+    ASSERT_EQ(request.ffmpeg_path, "ffmpeg");
+    ASSERT_EQ(request.container_format, "wav");
     ASSERT(request.print_info);
     ASSERT_EQ_ENUM(request.ort_session_config.execution_provider,
                    ORT_EXECUTION_PROVIDER_AUTO);
@@ -447,7 +447,7 @@ vocals_test_request_defaults(void) {
     ASSERT_EQ(request.mdx_config.sample_rate, 44100);
     ASSERT_EQ(request.mdx_config.channel_count, 2);
     ASSERT_EQ_ENUM(result.path_header.header.result_error, LS_ERROR_NONE);
-    ASSERT(strequal(result.path_header.header.message, "ok"));
+    ASSERT_EQ(result.path_header.header.message, "ok");
     ASSERT(result.path_header.path == NULL);
 
     return;

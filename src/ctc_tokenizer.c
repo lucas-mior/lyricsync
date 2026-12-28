@@ -937,7 +937,7 @@ ctc_tokenizer_test_load_minimal_vocabulary(void) {
 
     ASSERT((token = lrc_ctc_tokenizer_id_to_token(&tokenizer, 5)));
     ASSERT(token->is_unknown);
-    ASSERT(strequal(token->text, "<unk>"));
+    ASSERT_EQ(token->text, "<unk>");
 
     ASSERT(lrc_ctc_tokenizer_id_to_token(&tokenizer, -1) == NULL);
     ASSERT(lrc_ctc_tokenizer_id_to_token(&tokenizer, 6) == NULL);

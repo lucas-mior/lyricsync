@@ -964,7 +964,7 @@ ort_test_model_io_info_copy(void) {
     if (!ort_model_input_info(&model, &info)) {
         fatal(ort_test_fail("copy input info"));
     }
-    ASSERT(strequal(info.name, "input"));
+    ASSERT_EQ(info.name, "input");
     ASSERT_EQ(info.count, 1);
     ASSERT_EQ(info.shape_len, 2);
     ASSERT_EQ(info.shape[0], 1);
@@ -973,7 +973,7 @@ ort_test_model_io_info_copy(void) {
     if (!ort_model_output_info(&model, &info)) {
         fatal(ort_test_fail("copy output info"));
     }
-    ASSERT(strequal(info.name, "output"));
+    ASSERT_EQ(info.name, "output");
     ASSERT_EQ(info.count, 1);
     ASSERT_EQ(info.shape_len, 2);
     ASSERT_EQ(info.shape[0], 1);
@@ -990,19 +990,19 @@ ort_test_execution_provider_parse(void) {
         fatal(ort_test_fail("parse auto provider"));
     }
     ASSERT_EQ_ENUM(provider, ORT_EXECUTION_PROVIDER_AUTO);
-    ASSERT(strequal(ort_execution_provider_str(provider), "auto"));
+    ASSERT_EQ(ort_execution_provider_str(provider), "auto");
 
     if (!ort_execution_provider_parse("cpu", &provider)) {
         fatal(ort_test_fail("parse cpu provider"));
     }
     ASSERT_EQ_ENUM(provider, ORT_EXECUTION_PROVIDER_CPU);
-    ASSERT(strequal(ort_execution_provider_str(provider), "cpu"));
+    ASSERT_EQ(ort_execution_provider_str(provider), "cpu");
 
     if (!ort_execution_provider_parse("cuda", &provider)) {
         fatal(ort_test_fail("parse cuda provider"));
     }
     ASSERT_EQ_ENUM(provider, ORT_EXECUTION_PROVIDER_CUDA);
-    ASSERT(strequal(ort_execution_provider_str(provider), "cuda"));
+    ASSERT_EQ(ort_execution_provider_str(provider), "cuda");
 
     if (ort_execution_provider_parse("gpu", &provider)) {
         fatal(ort_test_fail("parse invalid provider"));
@@ -1138,7 +1138,7 @@ ort_test_optional_identity_model(void) {
         test_remove_tree(temp_dir);
         fatal(ort_test_fail("identity input info"));
     }
-    ASSERT(strequal(info.name, "input"));
+    ASSERT_EQ(info.name, "input");
     ASSERT_EQ(info.shape_len, 2);
     ASSERT_EQ(info.shape[0], 1);
     ASSERT_EQ(info.shape[1], 3);
@@ -1149,7 +1149,7 @@ ort_test_optional_identity_model(void) {
         test_remove_tree(temp_dir);
         fatal(ort_test_fail("identity output info"));
     }
-    ASSERT(strequal(info.name, "output"));
+    ASSERT_EQ(info.name, "output");
     ASSERT_EQ(info.shape_len, 2);
     ASSERT_EQ(info.shape[0], 1);
     ASSERT_EQ(info.shape[1], 3);

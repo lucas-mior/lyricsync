@@ -4647,9 +4647,9 @@ pipeline_test_config_defaults(void) {
     ASSERT(config.ctc_model_path == NULL);
     ASSERT(config.tokenizer_path == NULL);
     ASSERT(config.ctc_debug_dump_path == NULL);
-    ASSERT(strequal(config.temp_dir, "/tmp"));
-    ASSERT(strequal(config.ffmpeg_path, "ffmpeg"));
-    ASSERT(strequal(config.vocals_container_format, "wav"));
+    ASSERT_EQ(config.temp_dir, "/tmp");
+    ASSERT_EQ(config.ffmpeg_path, "ffmpeg");
+    ASSERT_EQ(config.vocals_container_format, "wav");
     ASSERT(config.print_info);
     ASSERT(!config.keep_temp_files);
     ASSERT_EQ(config.vocals_output_format.sample_rate, 44100);
@@ -4670,7 +4670,7 @@ pipeline_test_config_defaults(void) {
     ASSERT_EQ_ENUM(config.ctc_emission_values_kind,
                    LRC_CTC_EMISSION_VALUES_LOGITS);
     ASSERT_EQ_ENUM(pipeline.pipeline_error, LS_ERROR_NONE);
-    ASSERT(strequal(pipeline.message, "ok"));
+    ASSERT_EQ(pipeline.message, "ok");
     ASSERT(pipeline.path == NULL);
     ASSERT(!pipeline.prepared);
     ASSERT(!pipeline.owns_temp_dir);
@@ -4833,12 +4833,12 @@ pipeline_test_vocals_request(void) {
     if (!lrc_pipeline_vocals_request(&pipeline, &request)) {
         fatal(pipeline_test_fail("vocals request"));
     }
-    ASSERT(strequal(request.input_path, "song.flac"));
-    ASSERT(strequal(request.output_path, "vocals.wav"));
-    ASSERT(strequal(request.model_path, "mdx.onnx"));
-    ASSERT(strequal(request.temp_dir, "/tmp/project-temp"));
-    ASSERT(strequal(request.ffmpeg_path, "ffmpeg-custom"));
-    ASSERT(strequal(request.container_format, "flac"));
+    ASSERT_EQ(request.input_path, "song.flac");
+    ASSERT_EQ(request.output_path, "vocals.wav");
+    ASSERT_EQ(request.model_path, "mdx.onnx");
+    ASSERT_EQ(request.temp_dir, "/tmp/project-temp");
+    ASSERT_EQ(request.ffmpeg_path, "ffmpeg-custom");
+    ASSERT_EQ(request.container_format, "flac");
     ASSERT(!request.print_info);
     ASSERT_EQ_ENUM(request.ort_session_config.execution_provider,
                    ORT_EXECUTION_PROVIDER_CPU);
@@ -4864,7 +4864,7 @@ pipeline_test_existing_vocals_path(void) {
     if (!lrc_pipeline_prepare(&pipeline)) {
         fatal(pipeline_test_fail("prepare existing vocals path"));
     }
-    ASSERT(strequal(pipeline.vocals_stage_path, "maxwell_vocals.opus"));
+    ASSERT_EQ(pipeline.vocals_stage_path, "maxwell_vocals.opus");
     ASSERT(!pipeline.owns_temp_dir);
     ASSERT(!pipeline.owns_vocals_path);
     if (lrc_pipeline_vocals_request(&pipeline, &request)) {
@@ -4890,8 +4890,8 @@ pipeline_test_ctc_assets_config(void) {
     lrc_pipeline_init(&pipeline, &config);
 
     lrc_pipeline_ctc_assets_config(&pipeline, &assets_config);
-    ASSERT(strequal(assets_config.model_path, "ctc.onnx"));
-    ASSERT(strequal(assets_config.tokenizer_path, "tokens.txt"));
+    ASSERT_EQ(assets_config.model_path, "ctc.onnx");
+    ASSERT_EQ(assets_config.tokenizer_path, "tokens.txt");
 
     return;
 }
@@ -4930,8 +4930,8 @@ pipeline_test_ctc_assets_validate(void) {
         fatal(pipeline_test_fail("validate ctc assets"));
     }
     ASSERT_EQ_ENUM(result.path_header.header.result_error, LS_ERROR_NONE);
-    ASSERT(strequal(pipeline.ctc_assets.model_path, model_path));
-    ASSERT(strequal(pipeline.ctc_assets.tokenizer_path, tokenizer_path));
+    ASSERT_EQ(pipeline.ctc_assets.model_path, model_path);
+    ASSERT_EQ(pipeline.ctc_assets.tokenizer_path, tokenizer_path);
     ASSERT(pipeline.ctc_assets.validated);
     ASSERT_EQ_ENUM(pipeline.pipeline_error, LS_ERROR_NONE);
 
@@ -4993,10 +4993,10 @@ pipeline_test_ctc_assets_missing_file(void) {
     }
     ASSERT_EQ_ENUM(result.path_header.header.result_error,
                    LS_ERROR_CTC_ASSETS_MODEL_NOT_FOUND);
-    ASSERT(strequal(result.path_header.path, model_path));
+    ASSERT_EQ(result.path_header.path, model_path);
     ASSERT_EQ_ENUM(pipeline.pipeline_error,
                    LS_ERROR_PIPELINE_CTC_ASSETS_INVALID);
-    ASSERT(strequal(pipeline.path, model_path));
+    ASSERT_EQ(pipeline.path, model_path);
     ASSERT(!pipeline.ctc_assets.validated);
 
     test_remove_tree(temp_dir);
@@ -5127,10 +5127,10 @@ pipeline_test_optional_maxwell_config(void) {
     if (!lrc_pipeline_prepare(&pipeline)) {
         fatal(pipeline_test_fail("prepare maxwell fixture config"));
     }
-    ASSERT(strequal(pipeline.config.song_path, song_path));
-    ASSERT(strequal(pipeline.config.lyrics_text_path, lyrics_path));
-    ASSERT(strequal(pipeline.vocals_stage_path, vocals_path));
-    ASSERT(strequal(pipeline.config.output_lrc_path, lrc_path));
+    ASSERT_EQ(pipeline.config.song_path, song_path);
+    ASSERT_EQ(pipeline.config.lyrics_text_path, lyrics_path);
+    ASSERT_EQ(pipeline.vocals_stage_path, vocals_path);
+    ASSERT_EQ(pipeline.config.output_lrc_path, lrc_path);
     ASSERT(!pipeline.owns_temp_dir);
     ASSERT(!pipeline.owns_vocals_path);
 

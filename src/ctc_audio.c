@@ -201,10 +201,10 @@ ctc_audio_test_defaults_and_invalid_inputs(void) {
     lrc_ctc_audio_config_init(&config);
     lrc_ctc_audio_result_init(&result);
 
-    ASSERT(strequal(config.ffmpeg_path, "ffmpeg"));
+    ASSERT_EQ(config.ffmpeg_path, "ffmpeg");
     ASSERT_EQ(config.sample_rate, LRC_CTC_AUDIO_DEFAULT_SAMPLE_RATE);
     ASSERT_EQ_ENUM(result.path_header.header.result_error, LS_ERROR_NONE);
-    ASSERT(strequal(result.path_header.header.message, "ok"));
+    ASSERT_EQ(result.path_header.header.message, "ok");
     ASSERT(result.path_header.path == NULL);
     ASSERT_EQ(result.sample_index, -1);
     ASSERT(audio.samples == NULL);

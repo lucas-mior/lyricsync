@@ -1636,7 +1636,7 @@ ctc_inference_test_empty_initializers(void) {
     lrc_ctc_fake_inference_backend(&fake, &backend);
 
     ASSERT_EQ_ENUM(result.header.result_error, LS_ERROR_NONE);
-    ASSERT(strequal(result.header.message, "ok"));
+    ASSERT_EQ(result.header.message, "ok");
     ASSERT_EQ(result.output_index, -1);
 
     ASSERT(emissions.values == NULL);

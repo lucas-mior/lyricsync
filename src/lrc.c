@@ -1127,7 +1127,7 @@ lrc_test_format_timestamp_seconds_rounding(void) {
                                       &result)) {
         fatal(lrc_test_fail("round seconds up"));
     }
-    ASSERT(strequal(buffer, "[00:01.24]"));
+    ASSERT_EQ(buffer, "[00:01.24]");
 
     if (!lrc_format_timestamp_seconds(59.996f,
                                       buffer,
@@ -1136,7 +1136,7 @@ lrc_test_format_timestamp_seconds_rounding(void) {
                                       &result)) {
         fatal(lrc_test_fail("round across minute boundary"));
     }
-    ASSERT(strequal(buffer, "[01:00.00]"));
+    ASSERT_EQ(buffer, "[01:00.00]");
 
     if (!lrc_format_timestamp_seconds(3600.0f,
                                       buffer,
@@ -1145,7 +1145,7 @@ lrc_test_format_timestamp_seconds_rounding(void) {
                                       &result)) {
         fatal(lrc_test_fail("format hour length timestamp"));
     }
-    ASSERT(strequal(buffer, "[60:00.00]"));
+    ASSERT_EQ(buffer, "[60:00.00]");
 
     return;
 }
@@ -1163,7 +1163,7 @@ lrc_test_format_timestamped_line_preserves_text(void) {
                                      &result)) {
         fatal(lrc_test_fail("format timestamped line"));
     }
-    ASSERT(strequal(builder.data, "[00:14.14]Bang, bang, Café's hammer!"));
+    ASSERT_EQ(builder.data, "[00:14.14]Bang, bang, Café's hammer!");
 
     str_free(&builder);
 
@@ -1179,7 +1179,7 @@ lrc_test_format_timestamped_empty_line(void) {
     if (!lrc_format_timestamped_line(&builder, 3.40f, NULL, 0, &result)) {
         fatal(lrc_test_fail("format timestamped empty line"));
     }
-    ASSERT(strequal(builder.data, "[00:03.40]"));
+    ASSERT_EQ(builder.data, "[00:03.40]");
 
     str_free(&builder);
 

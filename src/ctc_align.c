@@ -4622,7 +4622,7 @@ ctc_align_test_empty_initializers(void) {
     lrc_ctc_align_result_init(&result);
 
     ASSERT_EQ_ENUM(result.header.result_error, LS_ERROR_NONE);
-    ASSERT(strequal(result.header.message, "ok"));
+    ASSERT_EQ(result.header.message, "ok");
     ASSERT_EQ(result.frame_index, -1);
     ASSERT_EQ(result.token_index, -1);
 
