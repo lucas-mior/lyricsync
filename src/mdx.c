@@ -18,12 +18,7 @@ mdx_output_sample(MdxConfig *config, float input_sample, float model_sample) {
     sample *= config->compensate;
 
     if (config->clip_mode == MDX_CLIP_MODE_CLAMP) {
-        if (sample > 1.0f) {
-            sample = 1.0f;
-        }
-        if (sample < -1.0f) {
-            sample = -1.0f;
-        }
+        sample = CLAMP(sample, -1.0f, 1.0f);
     }
 
     return sample;
